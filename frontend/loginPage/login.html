@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../assets/logos/homeSchoolingHeadImage.png" />
+    <title>HomeSchooling - India's Learning Network</title>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Overlay background */
+    #overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.5); /* semi-transparent */
+      z-index: 98; /* behind the sidebar which should have z-index: 99+ */
+      display: none;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to right, #c3aed6, #fbc3bc);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      flex-direction: column;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+      padding: 40px 30px;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .container h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .form-options a {
+      text-decoration: none;
+      color: #666;
+    }
+
+    .btn {
+      background: linear-gradient(to right, #d100aa, #f78da7);
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      padding: 12px;
+      width: 100%;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 12px 0 #f78da7;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .social-login {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 10px 0;
+    }
+
+    .social-icons a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .facebook {
+      background-color: #3b5998;
+    }
+    .twitter {
+      background-color: #1da1f2;
+    }
+    .google {
+      background-color: #db4437;
+    }
+
+    .signup-link {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    .signup-link a {
+      color: #d100aa;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    @media screen and (max-width: 420px) {
+      .container {
+        padding: 30px 20px;
+      }
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background-color: #fff;
+      box-shadow: rgba(50, 50, 93, 0.08) 0px 4px 16px 0px;
+      padding: 1rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #d100aa; /* magenta from gradient */
+      text-decoration: none;
+      gap: 0.5rem;
+    }
+    .logo img {
+      height: 48px;
+      width: 64px;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #333;
+    }
+
+    .menu-toggle {
+      color: #d100aa; /* magenta */
+    }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .sign-in-btn {
+      font-size: 0.9rem;
+      padding: 0.45rem 1rem;
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.23s ease;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-left: 10px;
+      box-shadow: 0 4px 12px 0 #d100aa;
+    }
+    .sign-in-btn:hover {
+      background: #e63889;
+    }
+    .book-demo-btn {
+      margin-left: 10px;
+      padding: 0.5rem 1.2rem;
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      outline: none;
+      transition: background 0.23s;
+      box-shadow: 0 4px 12px 0 #d100aa;
+    }
+    .book-demo-btn:hover {
+      background: #e63889;
+    }
+
+    .side-navbar {
+      background: linear-gradient(to right, #c3aed6, #fbc3bc);
+
+      width: 60%;
+      height: 100%;
+      position: fixed;
+      top: 0;
+      right: -60%;
+      padding: 20px;
+      color: #d100aa;
+      display: block;
+      transition: 0.5s;
+      box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+      z-index: 99;
+    }
+
+    .side-navbar a {
+      margin: 10px;
+    }
+    @media (min-width: 768px) {
+      /* smaller laptops and larger tablets */
+      .sign-in-btn {
+        font-size: 0.8rem;
+      }
+      .book-demo-btn {
+        font-size: 0.8rem;
+      }
+
+      .container {
+        margin-top: 15%;
+      }
+    }
+
+    @media (min-width: 992px) {
+      /* desktop */
+      .container {
+        margin-top: 10%;
+      }
+    }
+
+    @media only screen and (max-width: 768px) {
+      /* CSS for screens 768px wide or less mobile and tablets */
+
+      .sign-in-btn {
+        font-size: 0.8rem;
+      }
+      .book-demo-btn {
+        font-size: 0.8rem;
+      }
+      .container {
+        margin-top: 30%;
+      }
+
+      .logo {
+        font-size: 1rem;
+      }
+
+      .header-nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    .terms {
+      font-size: 0.8rem;
+      color: #555;
+      margin-top: 10px;
+    }
+    .terms a {
+      color: blue;
+      text-decoration: none;
+    }
+
+    /* ===========================
+   Footer
+=========================== */
+
+    /* Footer section */
+
+    /* ===== Footer Section (from generalSignup.css) ===== */
+    footer {
+      background: #0a0a23;
+      color: #fff;
+      width: 100%;
+      margin-top: 20px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 2.3rem;
+      border-bottom: 1px solid #222;
+      padding: 3rem 3rem 2rem;
+    }
+
+    .footer-logo {
+      color: #d100aa;
+      font-weight: 700;
+      font-size: 1.22rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-brand p {
+      margin: 1rem 0 1.3rem;
+      font-size: 0.97rem;
+      color: #ccc;
+      line-height: 1.5;
+    }
+
+    .footer-brand .social-icons {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: #ccc;
+      font-size: 1.15rem;
+      transition:
+        color 0.23s,
+        background 0.23s;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      color: #fff;
+      background: #d100aa;
+    }
+
+    .footer-links h4,
+    .footer-contact h4 {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links ul li a {
+      color: #ccc;
+      font-size: 0.97rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links ul li a:hover {
+      color: #d100aa;
+    }
+
+    .footer-contact .btn.book {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: #fff;
+      width: 60%;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .footer-contact p {
+      font-size: 0.98rem;
+      margin: 0.35rem 0;
+      color: #ccc;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-contact i {
+      margin-right: 0.5rem;
+      color: #d100aa;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 1.5rem 3rem 0.7rem;
+      font-size: 0.91rem;
+      color: #aaa;
+    }
+
+    .footer-bottom .footer-legal a {
+      color: #aaa;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      transition: color 0.19s;
+    }
+
+    .footer-bottom .footer-legal a:hover {
+      color: #d100aa;
+    }
+  </style>
+  <body>
+    <div id="overlay" onclick="closeSideNavbar()"></div>
+
+    <header class="header-top">
+      <a href="../index.html" class="logo">
+        <img
+          src="../assets/logos/homeSchoolingNewLogo1.jpg"
+          alt="HomeSchooling Logo"
+          style="border-radius: 10px"
+        />
+        <span class="logo-name">homeSchooling</span>
+      </a>
+      <h4 class="menu-toggle" onclick="showSideNavbar()">
+        <i class="fa-solid fa-bars"></i>
+      </h4>
+
+      <nav class="header-nav">
+        <div class="header-actions">
+          <a href="../tutorSignupPage/tutorSignup.html" class="sign-in-btn"
+            ><i class="fa-solid fa-user"></i> Signup as Tutor</a
+          >
+
+          <a href="../studentSignup.html" class="sign-in-btn"
+            ><i class="fa-solid fa-graduation-cap"></i> Signup as Student</a
+          >
+
+          <a href="../demoClass/demoClass.html" class="book-demo-btn"
+            ><span class="phone-icon"></span> Book Free Demo</a
+          >
+        </div>
+      </nav>
+
+      <nav class="side-navbar">
+        <p
+          style="text-align: right; cursor: pointer"
+          onclick="closeSideNavbar()"
+        >
+          <i
+            class="fa-regular fa-circle-xmark"
+            style="font-size: 1.3rem; font-weight: bolder"
+          >
+          </i>
+        </p>
+
+        <div class="side-navbar-actions">
+          <a href="../index.html" class="sign-in-btn"
+            ><i class="fa-solid fa-house-user"></i> Home</a
+          >
+
+          <a href="../tutorSignupPage/tutorSignup.html" class="sign-in-btn"
+            ><i class="fa-solid fa-user"></i> Signup as Tutor</a
+          >
+
+          <a href="../studentSignup.html" class="sign-in-btn"
+            ><i class="fa-solid fa-graduation-cap"></i> Signup as Student</a
+          >
+
+          <a href="../demoClass/demoClass.html" class="book-demo-btn"
+            ><span class="phone-icon"></span> Book Free Demo</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <div class="container">
+      <h2>Login</h2>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="email"
+            id="username"
+            name="username"
+            placeholder="Type your email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Type your password"
+            required
+          />
+        </div>
+
+        <div class="form-options">
+          <span></span>
+          <a href="#">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn">LOGIN</button>
+      </form>
+
+      <div class="social-login">
+        <p>
+          New User?
+          <a href="../signupPage/generalSignup.html" style="color: #d100aa"
+            >SignUp Now</a
+          >
+        </p>
+      </div>
+
+      <div class="signup-link">
+        <a href="../index.html">
+          <p style="cursor: pointer">
+            <i class="fa-solid fa-house" style="color: #d100aa"></i> Home
+          </p></a
+        >
+      </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer-section" id="contact">
+      <div class="footer-container">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-logo">
+            <i class="fas fa-book-open"></i> homeSchooling
+          </a>
+          <p>
+            Indiaâ€™s largest learning network connecting students with qualified
+            tutors. Quality education, personalized learning, proven results.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Popular Categories -->
+        <div class="footer-links">
+          <h4>Popular Categories</h4>
+          <ul>
+            <li><a href="#">Mathematics</a></li>
+            <li><a href="#">Science</a></li>
+            <li><a href="#">Languages</a></li>
+            <li><a href="#">Competitive Exams</a></li>
+            <li><a href="#">CBSE Curriculum</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-contact">
+          <h4>Get Started</h4>
+          <a href="../demoClass/demoClass.html" class="btn book"
+            >Book Free Demo</a
+          >
+          <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+          <p><i class="fas fa-envelope"></i> support@homeschooling.in</p>
+          <p><i class="fas fa-map-marker-alt"></i> Coimbatore, Tamil Nadu</p>
+        </div>
+      </div>      <!-- Bottom Footer -->
+      <div class="footer-bottom">
+        <p>
+          © <span class="display-year"></span> homeSchooling. All rights
+          reserved.
+        </p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function handleLogin(event) {
+        event.preventDefault();
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        if (!username || !password) {
+          alert("Please enter your email and password.");
+          return;
+        }
+
+        alert("Login successful! Opening your student dashboard.");
+        window.location.href = "../StudentDashboard/stdCourse.html";
+      }
+
+      const time = new Date();
+      const year = time.getFullYear();
+      document.querySelector(".display-year").textContent = year;
+
+      const sidenav = document.querySelector(".side-navbar");
+
+      function showSideNavbar() {
+        sidenav.style.right = "0";
+        document.getElementById("overlay").style.display = "block";
+      }
+
+      function closeSideNavbar() {
+        sidenav.style.right = "-60%";
+        document.getElementById("overlay").style.display = "none";
+      }
+
+      function toggleMenu() {
+        if (sidenav.style.right === "0px") {
+          closeSideNavbar();
+        } else {
+          showSideNavbar();
+        }
+      }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="../animation.js"></script>
+  </body>
+</html>

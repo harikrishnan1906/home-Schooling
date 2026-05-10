@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Join homeSchooling - India's largest learning network. Sign up as a tutor or student for quality education and personalized learning."
+    />
+    <meta
+      name="keywords"
+      content="homeSchooling, online tutoring, education, tutors, students, learning platform"
+    />
+    <meta name="author" content="homeSchooling" />
+    <link rel="icon" href="../assets/logos/homeSchoolingHeadImage.png" />
+    <title>HomeSchooling - India's Learning Network</title>
+
+    <!-- Stylesheets -->
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to right, #fff0f5, #ffe4e1);
+
+      color: #1a1a1a;
+      min-height: 100vh;
+
+      overflow-x: hidden;
+    }
+
+    html,
+    body {
+      max-width: 100vw;
+    }
+
+    /* ===== Header and Logo ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      box-shadow: 0 4px 16px rgba(80, 0, 120, 0.07);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1001;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #d100aa;
+      text-decoration: none;
+      gap: 0.5rem;
+      transition:
+        border 0.2s,
+        box-shadow 0.2s;
+    }
+    .logo img {
+      height: 44px;
+      width: 60px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .logo-name {
+      font-size: 1.5rem;
+    }
+
+    /* ===== Main Nav Desktop ===== */
+    nav.header-nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    nav ul {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #222;
+      font-weight: 500;
+      font-size: 1rem;
+      position: relative;
+      transition: color 0.23s;
+    }
+    nav ul li a:after {
+      content: "";
+      display: block;
+      margin: 0 auto;
+      height: 2px;
+      width: 0;
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      transition: width 0.23s;
+    }
+    nav ul li a:hover,
+    nav ul li a:focus {
+      color: #d100aa;
+    }
+    nav ul li a:hover:after,
+    nav ul li a:focus:after {
+      width: 70%;
+    }
+
+    /* ===== Sign In/Up Buttons ===== */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .sign-in-btn {
+      font-size: 0.8rem;
+      padding: 0.45rem 1rem;
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      border-radius: 8px;
+      font-weight: 500;
+      color: #faf9f9;
+      transition: box-shadow 0.2s;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-left: 10px;
+    }
+    .sign-in-btn:hover {
+      box-shadow: rgba(0, 0, 0, 0.12) 0px 6px 15px;
+    }
+
+    /* ===== Hamburger Menu Styles ===== */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      z-index: 1101;
+      padding: 0;
+      outline: none;
+    }
+    .menu-toggle svg {
+      width: 38px;
+      height: 38px;
+      display: block;
+    }
+    /* Hamburger lines: color #d100aa */
+    .line {
+      fill: none;
+      stroke: #d100aa;
+      stroke-width: 6;
+      transition:
+        stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
+        stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .line1 {
+      stroke-dasharray: 60 207;
+    }
+    .line2 {
+      stroke-dasharray: 60 60;
+    }
+    .line3 {
+      stroke-dasharray: 60 207;
+    }
+    /* Hamburger to X animation */
+    .menu-toggle.opened .line1 {
+      stroke-dasharray: 90 207;
+      stroke-dashoffset: -134;
+    }
+    .menu-toggle.opened .line2 {
+      stroke-dasharray: 1 60;
+      stroke-dashoffset: -30;
+    }
+    .menu-toggle.opened .line3 {
+      stroke-dasharray: 90 207;
+      stroke-dashoffset: -134;
+    }
+
+    /* ===== Side Navbar (Mobile) ===== */
+    .side-navbar {
+      pointer-events: none; /* prevent clicks when hidden */
+      margin-top: 60px;
+      position: fixed;
+      right: -100%;
+      top: 0;
+      height: calc(100vh - 60px);
+      width: 280px;
+      max-width: 280px;
+      background: linear-gradient(to right, #c3aed6, #fbc3bc);
+
+      box-shadow: -2px 0 30px rgba(60, 12, 90, 0.09);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 2rem 1.2rem 1rem 1.2rem;
+      z-index: 1000;
+      border-top-left-radius: 15px;
+      border-bottom-left-radius: 15px;
+      transition: right 0.35s cubic-bezier(0.44, 0.21, 0.69, 1.09);
+      outline: none;
+    }
+    .side-navbar.active {
+      pointer-events: auto; /* enable clicks when visible */
+      right: 0;
+    }
+    .side-navbar ul {
+      flex-direction: column;
+      padding-left: 0;
+      gap: 1.1rem;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+    .side-navbar .header-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.9rem;
+      width: 100%;
+      margin-top: 2rem;
+    }
+
+    /* ===== Overlay Style ===== */
+    .overlay {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.35);
+      display: none;
+      z-index: 900;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .overlay.active {
+      display: block;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ===== Body Scroll Lock ===== */
+    body.lock-scroll {
+      overflow: hidden;
+      position: fixed;
+      width: 100%;
+    }
+    /* ===== Responsive Styles ===== */
+    @media (max-width: 991px) {
+      .menu-toggle {
+        display: block;
+      }
+      nav.header-nav {
+        display: none;
+      }
+      .side-navbar {
+        width: 280px;
+        max-width: 280px;
+      }
+    }
+    @media (max-width: 650px) {
+      header {
+        flex-direction: row;
+        align-items: center;
+        padding: 0.7rem 1rem;
+        gap: 0.6rem;
+      }
+      .logo img {
+        height: 34px;
+        width: 38px;
+      }
+      .logo-name {
+        font-size: 1.1rem;
+      }
+      .side-navbar {
+        width: 260px;
+        max-width: 260px;
+      }
+    }
+
+    /* ===========================
+   Signup Section
+=========================== */
+    .signup-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-height: calc(100vh - 92px);
+      padding: 20px;
+      margin-top: 0px;
+    }
+
+    .signup-container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      max-width: 960px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .heading {
+      background: linear-gradient(to right, #a00088, #ff0080);
+      color: white;
+      padding: 1rem;
+      border-radius: 8px 8px 0 0;
+      font-size: 1.5rem;
+      margin: -2rem -2rem 2rem;
+    }
+
+    .card-wrapper {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .card {
+      flex: 1 1 280px;
+      padding: 1rem;
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: rgba(0, 0, 0, 0.25) 0px 8px 20px;
+    }
+
+    .card img {
+      width: 100%;
+      max-width: 180px;
+      height: auto;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .card p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      padding: 0.7rem 1.2rem;
+      border: none;
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      color: white;
+      transition: background 0.3s ease;
+    }
+
+    .btn.magenta {
+      background-color: #d100aa;
+    }
+
+    .btn.gradient {
+      background: linear-gradient(to right, #a00088, #ff0080);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: #888;
+      margin: 1rem auto;
+    }
+
+    /* Footer section */
+
+    /* ===== Footer Section (from generalSignup.css) ===== */
+    footer {
+      background: #0a0a23;
+      color: #fff;
+      width: 100%;
+      margin-top: 20px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 2.3rem;
+      border-bottom: 1px solid #222;
+      padding: 3rem 3rem 2rem;
+    }
+
+    .footer-logo {
+      color: #d100aa;
+      font-weight: 700;
+      font-size: 1.22rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-brand p {
+      margin: 1rem 0 1.3rem;
+      font-size: 0.97rem;
+      color: #ccc;
+      line-height: 1.5;
+    }
+
+    .footer-brand .social-icons {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: #ccc;
+      font-size: 1.15rem;
+      transition:
+        color 0.23s,
+        background 0.23s;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      color: #fff;
+      background: #d100aa;
+    }
+
+    .footer-links h4,
+    .footer-contact h4 {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links ul li a {
+      color: #ccc;
+      font-size: 0.97rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links ul li a:hover {
+      color: #d100aa;
+    }
+
+    .footer-contact .btn.book {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: #fff;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .footer-contact p {
+      font-size: 0.98rem;
+      margin: 0.35rem 0;
+      color: #ccc;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-contact i {
+      margin-right: 0.5rem;
+      color: #d100aa;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 1.5rem 3rem 0.7rem;
+      font-size: 0.91rem;
+      color: #aaa;
+    }
+
+    .footer-bottom .footer-legal a {
+      color: #aaa;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      transition: color 0.19s;
+    }
+
+    .footer-bottom .footer-legal a:hover {
+      color: #d100aa;
+    }
+
+    /* ===========================
+   Responsive Styles
+=========================== */
+    @media (max-width: 768px) {
+      .signup-section {
+        margin-top: 90px;
+      }
+
+      .card-wrapper {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .card {
+        width: 84%;
+        max-width: 320px;
+      }
+
+      .logo {
+        font-size: 1rem;
+      }
+
+      .header-nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .signup-container {
+        padding: 1.5rem 1rem;
+      }
+
+      .heading {
+        font-size: 1.25rem;
+      }
+
+      .btn {
+        width: 84%;
+      }
+    }
+  </style>
+
+  <body>
+    <!-- Header -->
+    <header>
+      <!-- Logo / Home -->
+      <a href="../index.html" class="logo">
+        <img
+          src="../assets/logos/homeSchoolingNewLogo1.jpg"
+          alt="HomeSchooling Logo"
+        />
+        <span class="logo-name">homeSchooling</span>
+      </a>
+
+      <!-- Hamburger Toggle: only one button for open/close -->
+      <button class="menu-toggle" aria-label="Main Menu" aria-expanded="false">
+        <svg viewBox="0 0 100 100">
+          <path
+            class="line line1"
+            d="M 20,29.000046 H 80.000231 C 80.000231,29.000046 94.498839,28.817352 94.532987,66.711331 94.543142,77.980673 90.966081,81.670246 85.259173,81.668997 79.552261,81.667751 75.000211,74.999942 75.000211,74.999942 L 25.000021,25.000058"
+          />
+          <path class="line line2" d="M 20,50 H 80" />
+          <path
+            class="line line3"
+            d="M 20,70.999954 H 80.000231 C 80.000231,70.999954 94.498839,71.182648 94.532987,33.288669 94.543142,22.019327 90.966081,18.329754 85.259173,18.331003 79.552261,18.332249 75.000211,25.000058 75.000211,25.000058 L 25.000021,74.999942"
+          />
+        </svg>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="header-nav" aria-label="Main Navigation">
+        <div class="header-actions">
+          <a href="../loginPage/login.html" class="sign-in-btn">
+            <i class="fa-solid fa-right-to-bracket"></i> Login
+          </a>
+          <a href="../index.html" class="sign-in-btn">
+            <i class="fa-solid fa-house-user"></i> Home
+          </a>
+          <a href="../demoClass/demoClass.html" class="sign-in-btn">
+            <i class="fa-solid fa-phone"></i> Book a Demo
+          </a>
+        </div>
+      </nav>
+
+      <!-- Side Navbar (hidden by default, visible on mobile) -->
+      <nav class="side-navbar" aria-label="Mobile Navigation" tabindex="-1">
+        <div class="header-actions">
+          <a href="../loginPage/login.html" class="sign-in-btn">
+            <i class="fa-solid fa-right-to-bracket"></i> Login
+          </a>
+          <a href="../index.html" class="sign-in-btn">
+            <i class="fa-solid fa-house-user"></i> Home
+          </a>
+          <a href="../demoClass/demoClass.html" class="sign-in-btn">
+            <i class="fa-solid fa-phone"></i> Book a Demo
+          </a>
+        </div>
+      </nav>
+    </header>
+    <!-- Overlay covers page when menu is open -->
+    <div class="overlay"></div>
+
+    <!-- Signup Section -->
+    <section class="signup-section">
+      <div class="signup-container">
+        <h2 class="heading">What are you looking for?</h2>
+        <div class="card-wrapper">
+          <div class="card">
+            <img
+              src="../assets/images/teacherSignupImage1.jpg"
+              alt="Teacher Signup"
+            />
+            <p>I am looking to Teach</p>
+            <a href="../tutorSignupPage/tutorSignup.html" class="btn magenta">
+              Signup as Tutor
+            </a>
+          </div>
+
+          <div class="divider">or</div>
+
+          <div class="card">
+            <img
+              src="../assets/images/studentSignupImage.jpg"
+              alt="Student Signup"
+              class="student-img"
+            />
+            <p>I am looking to Learn</p>
+            <a href="../studentSignup.html" class="btn gradient">
+              Signup as Student
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer-section" id="contact">
+      <div class="footer-container">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-logo">
+            <i class="fas fa-book-open"></i> homeSchooling
+          </a>
+          <p>
+            India’s largest learning network connecting students with qualified
+            tutors. Quality education, personalized learning, proven results.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Popular Categories -->
+        <div class="footer-links">
+          <h4>Popular Categories</h4>
+          <ul>
+            <li><a href="#">Mathematics</a></li>
+            <li><a href="#">Science</a></li>
+            <li><a href="#">Languages</a></li>
+            <li><a href="#">Competitive Exams</a></li>
+            <li><a href="#">CBSE Curriculum</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-contact">
+          <h4>Get Started</h4>
+          <a href="../demoClass/demoClass.html" class="btn book"
+            >Book Free Demo</a
+          >
+          <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+          <p><i class="fas fa-envelope"></i> support@homeschooling.in</p>
+          <p><i class="fas fa-map-marker-alt"></i> Coimbatore, Tamil Nadu</p>
+        </div>
+      </div>
+
+      <!-- Bottom Footer -->
+      <div class="footer-bottom">
+        <p>
+          © <span class="display-year"></span> homeSchooling. All rights
+          reserved.
+        </p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Optional: JavaScript file for menu toggle -->
+    <script>
+      // Hamburger navigation toggle for tablets/mobiles
+
+      // Professional Hamburger/Side Navbar Toggle Functionality
+      const menuToggle = document.querySelector(".menu-toggle");
+      const sideNavbar = document.querySelector(".side-navbar");
+      const overlay = document.querySelector(".overlay");
+
+      // Lock or unlock body scroll
+      function lockBody(lock) {
+        if (lock) document.body.classList.add("lock-scroll");
+        else document.body.classList.remove("lock-scroll");
+      }
+
+      // Open Side Navbar
+      function openSideNavbar() {
+        menuToggle.classList.add("opened");
+        menuToggle.setAttribute("aria-expanded", "true");
+        sideNavbar.classList.add("active");
+        overlay.classList.add("active");
+        lockBody(true);
+        sideNavbar.focus();
+      }
+      // Close Side Navbar
+      function closeSideNavbar() {
+        menuToggle.classList.remove("opened");
+        menuToggle.setAttribute("aria-expanded", "false");
+        sideNavbar.classList.remove("active");
+        overlay.classList.remove("active");
+        lockBody(false);
+        menuToggle.focus();
+      }
+
+      // Toggle navbar with hamburger
+      menuToggle.addEventListener("click", function () {
+        if (sideNavbar.classList.contains("active")) {
+          closeSideNavbar();
+        } else {
+          openSideNavbar();
+        }
+      });
+
+      // Overlay click closes navbar
+      overlay.addEventListener("click", closeSideNavbar);
+
+      // Accessibility: ESC closes side navbar
+      document.addEventListener("keydown", function (e) {
+        if (sideNavbar.classList.contains("active") && e.key === "Escape") {
+          closeSideNavbar();
+        }
+      });
+
+      // Better mobile UX: close menu on nav link click (optional, for one-page sites)
+      sideNavbar.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", closeSideNavbar);
+      });
+
+      // Set current year dynamically
+      document.querySelector(".display-year").textContent =
+        new Date().getFullYear();
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="../animation.js"></script>
+  </body>
+</html>

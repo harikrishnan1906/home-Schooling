@@ -1,0 +1,21 @@
+[
+    {
+        "stars" : "★★★★★",
+        "description" :"homeSchooling has been a game-changer for my mathematics. The tutors explain complex concepts so clearly, and the small batch size means I get personal attention. My grades improved from C to A+ in just 3 months!",
+        "name" : "Priya",
+        "role" : "Class 10 Student • Coimbatore"
+    },
+     {
+        "stars" : "★★★★★",
+        "description" :"As a working parent, I was worried about my son's studies. The progress tracking feature and regular updates from tutors keep me informed. The academic coordinator is very responsive and helpful.",
+        "name" : "Rajesh",
+        "role" : "Parent • Salem"
+    },
+     {
+        "stars" : "★★★★★",
+        "description" :"Preparing for JEE seemed impossible until I joined homeSchooling. The competitive exam preparation is excellent, and the mock tests helped me identify my weak areas. Got AIR 450 in JEE Main!",
+        "name" : "Anitha",
+        
+        "role" : "Class 12 Student • Coimbatore"
+    }
+]

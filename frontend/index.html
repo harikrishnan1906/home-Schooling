@@ -1,0 +1,2063 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="assets/logos/homeSchoolingHeadImage.png" />
+    <title>HomeSchooling - India's Learning Network</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #fdfdfd;
+      color: #1a1a1a;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* ===== Header and Logo ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      box-shadow: 0 4px 16px rgba(80, 0, 120, 0.07);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1001;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #d100aa;
+      text-decoration: none;
+      gap: 0.5rem;
+      transition:
+        border 0.2s,
+        box-shadow 0.2s;
+    }
+    .logo img {
+      height: 44px;
+      width: 60px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .logo-name {
+      font-size: 1.5rem;
+    }
+
+    /* ===== Main Nav Desktop ===== */
+    nav.header-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      position: relative;
+    }
+    nav ul {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+
+      margin: 0;
+      padding: 0;
+      position: absolute;
+      left: 40%;
+      transform: translateX(-50%);
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #222;
+      font-weight: 500;
+      font-size: 1rem;
+      position: relative;
+      transition: color 0.23s;
+    }
+    nav ul li a:after {
+      content: "";
+      display: block;
+      margin: 0 auto;
+      height: 2px;
+      width: 0;
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      transition: width 0.23s;
+    }
+    nav ul li a:hover,
+    nav ul li a:focus {
+      color: #d100aa;
+    }
+    nav ul li a:hover:after,
+    nav ul li a:focus:after {
+      width: 70%;
+    }
+
+    /* ===== Sign In/Up Buttons ===== */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-left: auto;
+    }
+    .sign-in-btn {
+      font-size: 0.8rem;
+      padding: 0.45rem 1rem;
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      border-radius: 8px;
+      font-weight: 500;
+      color: #faf9f9;
+      transition: box-shadow 0.2s;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-left: 10px;
+
+      box-shadow: 0 4px 12px 0 #d100aa;
+    }
+    .sign-in-btn:hover {
+      background: #e63889;
+    }
+
+    /* ===== Hamburger Menu Styles ===== */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      z-index: 1101;
+      padding: 0;
+      outline: none;
+    }
+    .menu-toggle svg {
+      width: 38px;
+      height: 38px;
+      display: block;
+    }
+    /* Hamburger lines: color #d100aa */
+    .line {
+      fill: none;
+      stroke: #d100aa;
+      stroke-width: 6;
+      transition:
+        stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
+        stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .line1 {
+      stroke-dasharray: 60 207;
+    }
+    .line2 {
+      stroke-dasharray: 60 60;
+    }
+    .line3 {
+      stroke-dasharray: 60 207;
+    }
+    /* Hamburger to X animation */
+    .menu-toggle.opened .line1 {
+      stroke-dasharray: 90 207;
+      stroke-dashoffset: -134;
+    }
+    .menu-toggle.opened .line2 {
+      stroke-dasharray: 1 60;
+      stroke-dashoffset: -30;
+    }
+    .menu-toggle.opened .line3 {
+      stroke-dasharray: 90 207;
+      stroke-dashoffset: -134;
+    }
+
+    /* ===== Side Navbar (Mobile) ===== */
+    .side-navbar {
+      pointer-events: none; /* prevent clicks when hidden */
+      margin-top: 60px;
+      position: fixed;
+      right: -100%;
+      top: 0;
+      height: calc(100vh - 60px);
+      width: 280px;
+      max-width: 280px;
+      background: linear-gradient(to right, #c3aed6, #fbc3bc);
+      box-shadow: -2px 0 30px rgba(60, 12, 90, 0.09);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 2rem 1.2rem 1rem 1.2rem;
+      z-index: 1000;
+      border-top-left-radius: 15px;
+      border-bottom-left-radius: 15px;
+      transition: right 0.35s cubic-bezier(0.44, 0.21, 0.69, 1.09);
+      outline: none;
+    }
+    .side-navbar.active {
+      pointer-events: auto; /* enable clicks when visible */
+      right: 0;
+    }
+
+    .side-navbar ul {
+      flex-direction: column;
+      padding-left: 0;
+      gap: 1.1rem;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .side-navbar .header-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.9rem;
+      width: 100%;
+      margin-top: 2rem;
+    }
+
+    /* ===== Overlay Style ===== */
+    .overlay {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.35);
+      display: none;
+      z-index: 900;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .overlay.active {
+      display: block;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ===== Body Scroll Lock ===== */
+    body.lock-scroll {
+      overflow: hidden;
+    }
+    /* ===== Responsive Styles ===== */
+    @media (max-width: 991px) {
+      .menu-toggle {
+        display: block;
+      }
+      nav.header-nav {
+        display: none;
+      }
+      .side-navbar {
+        width: 280px;
+        max-width: 280px;
+      }
+      nav ul {
+        position: static;
+        transform: none;
+        left: auto;
+      }
+    }
+    @media (max-width: 650px) {
+      header {
+        flex-direction: row;
+        align-items: center;
+        padding: 0.7rem 1rem;
+        gap: 0.6rem;
+      }
+      .logo img {
+        height: 34px;
+        width: 38px;
+      }
+      .logo-name {
+        font-size: 1.1rem;
+      }
+      .side-navbar {
+        width: 260px;
+        max-width: 260px;
+      }
+    }
+
+    /* Main content and sections */
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4rem 3rem;
+      gap: 3rem;
+      background: #fff;
+    }
+    .hero-content {
+      max-width: 540px;
+    }
+    .hero .badge {
+      background: #fadaf3; /* light magenta for badge background */
+      color: #d100aa; /* magenta text */
+      padding: 0.35rem 1rem;
+      font-weight: 600;
+      border-radius: 16px;
+      font-size: 0.97rem;
+      display: inline-block;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 4px 12px 0 #f78da7;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 1rem 0;
+      line-height: 1.25;
+    }
+    .hero .highlight {
+      color: #d100aa; /* magenta accent */
+    }
+    .hero p {
+      font-size: 1.08rem;
+      color: #444;
+      margin-bottom: 1.5rem;
+    }
+    .hero .stats {
+      display: flex;
+      gap: 1.7rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      font-size: 0.96rem;
+      color: #333;
+    }
+    .hero .stats i {
+      color: #d100aa; /* magenta icons */
+      margin-right: 0.45rem;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.6rem;
+    }
+    .hero-buttons a {
+      text-align: center;
+      box-shadow: 0 4px 12px 0 #f78da7;
+    }
+    .btn {
+      padding: 0.82rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.01rem;
+      border: none;
+      outline: none;
+    }
+    .btn.book {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: white;
+      transition: background 0.21s;
+    }
+    .btn.book:hover {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+    }
+    .btn.outline {
+      border: 2px solid #d100aa;
+      color: #d100aa;
+      background: white;
+    }
+    .btn.outline:hover {
+      background: #fadaf3;
+    }
+    .hero-image {
+      position: relative;
+      flex: 1;
+      max-width: 480px;
+    }
+    .hero-image img {
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+      display: block;
+    }
+    .rating-badge,
+    .success-badge {
+      position: absolute;
+      padding: 0.45rem 1rem;
+      border-radius: 22px;
+      font-size: 0.97rem;
+      font-weight: 700;
+      right: 16px;
+      z-index: 2;
+    }
+    .rating-badge {
+      top: 12px;
+      background: #4a90e2;
+      color: #fff;
+    }
+    .success-badge {
+      bottom: 18px;
+      background: #00c853;
+      color: #fff;
+      position: relative;
+      right: 10px;
+    }
+    @media (max-width: 1100px) {
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2.5rem 1.5rem;
+        gap: 2.5rem;
+      }
+      .hero-content {
+        max-width: 100%;
+      }
+      .hero-image {
+        width: 100%;
+        max-width: 600px;
+      }
+    }
+
+    /* Responsive for mobile screens */
+    @media (max-width: 540px) {
+      .logo {
+        margin-right: 10px;
+        display: flex;
+        align-items: center;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #d100aa; /* magenta from gradient */
+        text-decoration: none;
+        gap: 0.5rem;
+      }
+
+      .header-actions {
+        display: inline-block;
+      }
+      .header-actions a {
+        margin: 0.3rem 0;
+      }
+      .hero {
+        padding: 1.5rem 0.7rem;
+        gap: 1.4rem;
+      }
+      .hero h1 {
+        font-size: 1.4rem;
+        font-weight: 700;
+      }
+
+      main {
+        margin-top: 70px; /* Adjusted for fixed header */
+      }
+
+      .category-cards {
+        display: flex;
+        flex-direction: column;
+        max-height: 100vh;
+        overflow-y: auto;
+      }
+
+      .category-card {
+        flex: 0 0 auto;
+      }
+
+      .category-cards {
+        scrollbar-width: thin; /* Firefox */
+        scrollbar-color: #d100aa #f0f0f0; /* Firefox */
+      }
+
+      .category-cards::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .category-cards::-webkit-scrollbar-thumb {
+        border-radius: 4px;
+      }
+
+      .category-cards::-webkit-scrollbar-track {
+        background: #f0f0f0;
+      }
+    }
+
+    /* Why Choose section */
+    .why-choose {
+      background: #fefefe;
+      padding: 4rem 2rem;
+      text-align: center;
+      scroll-margin-top: 100px;
+    }
+    .why-choose h2 {
+      font-size: 2rem;
+      color: #111;
+      margin-bottom: 0.5rem;
+    }
+    .why-choose h2 span {
+      color: #111;
+      font-weight: 500;
+    }
+    .why-choose h2 strong {
+      color: #d100aa;
+    }
+    .why-choose .subheading {
+      font-size: 1rem;
+      color: #666;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.1rem;
+    }
+    .feature-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      padding: 2rem 1.4rem;
+      position: relative;
+      text-align: left;
+      transition: transform 0.23s;
+      min-height: 200px;
+    }
+    .feature-card:hover {
+      transform: translateY(-7px) scale(1.01);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+    .feature-card .icon {
+      font-size: 2rem;
+      color: #d100aa;
+      background: #f3e3fa;
+      display: inline-block;
+      padding: 0.8rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+    .feature-card h4 {
+      font-size: 1.13rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .feature-card p {
+      font-size: 0.93rem;
+      color: #555;
+    }
+    .feature-card .badge {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.3rem;
+      background: #3d8bff;
+      color: #fff;
+      font-size: 0.73rem;
+      padding: 0.23rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 900px) {
+      .why-choose {
+        padding: 2.3rem 1rem;
+      }
+      .features-grid {
+        gap: 1.2rem;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+    }
+
+    /* Footer section */
+
+    /* ===== Footer Section (from generalSignup.css) ===== */
+    footer {
+      background: #0a0a23;
+      color: #fff;
+      width: 100%;
+      margin-top: 20px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 2.3rem;
+      border-bottom: 1px solid #222;
+      padding: 3rem 3rem 2rem;
+    }
+
+    .footer-logo {
+      color: #d100aa;
+      font-weight: 700;
+      font-size: 1.22rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-brand p {
+      margin: 1rem 0 1.3rem;
+      font-size: 0.97rem;
+      color: #ccc;
+      line-height: 1.5;
+    }
+
+    .footer-brand .social-icons {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: #ccc;
+      font-size: 1.15rem;
+      transition:
+        color 0.23s,
+        background 0.23s;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      color: #fff;
+      background: #d100aa;
+    }
+
+    .footer-links h4,
+    .footer-contact h4 {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links ul li a {
+      color: #ccc;
+      font-size: 0.97rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links ul li a:hover {
+      color: #d100aa;
+    }
+
+    .footer-contact .btn.book {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: #fff;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .footer-contact p {
+      font-size: 0.98rem;
+      margin: 0.35rem 0;
+      color: #ccc;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-contact i {
+      margin-right: 0.5rem;
+      color: #d100aa;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 1.5rem 3rem 0.7rem;
+      font-size: 0.91rem;
+      color: #aaa;
+    }
+
+    .footer-bottom .footer-legal a {
+      color: #aaa;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      transition: color 0.19s;
+    }
+
+    .footer-bottom .footer-legal a:hover {
+      color: #d100aa;
+    }
+
+    @media (max-width: 768px) {
+      .footer-container {
+        padding: 2rem 1rem 1rem;
+        gap: 1.2rem;
+      }
+      .footer-bottom {
+        padding: 1rem 1rem 0.5rem;
+        flex-direction: column;
+        gap: 0.7rem;
+        align-items: flex-start;
+      }
+    }
+
+    .comparison-section {
+      padding: 60px 20px;
+      text-align: center;
+      background-color: #fdfcfc;
+    }
+
+    .comparison-section h2 {
+      font-size: 28px;
+      color: #0c0c0c;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    .comparison-table {
+      width: 100%;
+      max-width: 1000px;
+      margin: auto;
+
+      margin-bottom: 10px;
+      border-collapse: collapse;
+      border-radius: 12px;
+      overflow: hidden;
+      font-family: "Segoe UI", sans-serif;
+      box-shadow: 0 4px 12px 0 #f78da7;
+    }
+
+    .comparison-table thead th {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: #fff;
+      padding: 16px;
+      font-size: 16px;
+    }
+
+    .comparison-table td,
+    .comparison-table th {
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid #c6bcbc;
+    }
+
+    .comparison-table tbody td:first-child {
+      text-align: left;
+      font-weight: 500;
+    }
+
+    .comparison-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .comparison-table td {
+      font-size: 16px;
+    }
+
+    .hs {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: #fff;
+    }
+
+    /* How it Works Section */
+    .how-it-works {
+      background: #fff;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .how-it-works h2 {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .how-it-works h2 span {
+      color: #d100aa;
+    }
+
+    .how-it-works p {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 50px;
+    }
+
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .step-card {
+      background: #fefefe;
+      padding: 30px 25px;
+      border-radius: 15px;
+      max-width: 320px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      position: relative;
+      text-align: left;
+      transition: transform 0.23s;
+    }
+    .step-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 12px 0 #d100aa;
+    }
+
+    .step-number {
+      position: absolute;
+      top: -15px;
+      left: 20px;
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon {
+      background: #f3e3fa;
+      color: #d100aa;
+      width: 50px;
+      height: 50px;
+      font-size: 22px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .step-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .step-card ul {
+      list-style: none;
+      padding: 0;
+      font-size: 14px;
+      color: #d100aa;
+      margin: 0;
+    }
+
+    .step-card ul li {
+      margin: 6px 0;
+      white-space: nowrap;
+    }
+
+    /* Trust Section */
+    .trust-section {
+      background-color: #fdfdfd;
+      padding: 60px 20px 40px;
+      text-align: center;
+      border-radius: 16px;
+    }
+
+    .trust-section h2 {
+      font-size: 28px;
+      font-weight: bold;
+      color: #111;
+      margin-bottom: 40px;
+    }
+
+    .trust-icons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .trust-item {
+      max-width: 200px;
+    }
+
+    .trust-item i {
+      font-size: 32px;
+      margin-bottom: 12px;
+      color: #d100aa;
+    }
+
+    .trust-item h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #111;
+    }
+
+    .trust-item p {
+      font-size: 14px;
+      color: #777;
+    }
+
+    /* CTA Button */
+    .cta-button button {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: white;
+      padding: 14px 28px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px 0 #d100aa;
+      transition: background 0.3s ease;
+    }
+
+    .cta-button button:hover {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+    }
+
+    /* Categories Section */
+    .categories-section {
+      padding: 50px 20px;
+      text-align: center;
+      background-color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .categories-section h2 {
+      font-size: 32px;
+      color: #0a0a23;
+    }
+
+    .categories-section .highlight {
+      color: #d100aa;
+    }
+
+    .categories-section .subtitle {
+      color: #888;
+      margin: 10px 0 30px;
+    }
+
+    .category-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .category-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      width: 250px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+      text-align: left;
+      transition: transform 0.23s;
+    }
+
+    .category-card:hover {
+      transform: translateY(-7px) scale(1.01);
+      box-shadow: 0 4px 12px 0 #d100aa;
+    }
+
+    .icon-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .icon {
+      font-size: 30px;
+      background-color: #f3e3fa;
+      padding: 10px;
+      border-radius: 10px;
+      color: #d100aa;
+    }
+
+    .badge {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: white;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 12px;
+    }
+
+    .category-card h3 {
+      margin: 15px 0 5px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .category-card p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .tags span {
+      background: #e6f0ff;
+      color: #1a73e8;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .info {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    .rating {
+      float: right;
+      color: #d100aa;
+    }
+
+    .category-card button {
+      width: 100%;
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .category-card button:hover {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: white;
+      border-color: #d100aa;
+    }
+
+    /* Popular Categories */
+    .popular-categories {
+      background: #fff;
+      padding: 50px 20px;
+      border-radius: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    .popular-categories h2 {
+      font-size: 28px;
+      margin-bottom: 40px;
+      color: #0a0a23;
+    }
+
+    .popular-grid {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .popular-card {
+      width: 250px;
+      padding: 20px;
+      text-align: center;
+      border-radius: 10px;
+      transition: transform 0.23s;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .popular-card:hover {
+      transform: translateY(-7px) scale(1.01);
+      box-shadow: 0 4px 12px 0 #d100aa;
+    }
+
+    .icon-wrapper {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: white;
+      font-size: 28px;
+      padding: 20px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    .popular-card h3 {
+      margin: 10px 0 5px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .popular-card p {
+      color: #888;
+      margin-bottom: 15px;
+    }
+
+    .popular-card button {
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: white;
+      border: 1px solid #ddd;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .popular-card button:hover {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: white;
+      border-color: #d100aa;
+    }
+
+    /* Pricing Section */
+    .pricing-section {
+      background: #fff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .pricing-section .highlight {
+      color: #d100aa;
+    }
+
+    .pricing-section .subheading {
+      color: #666;
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+    }
+
+    .pricing-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .card {
+      background: #fdfdfd;
+      border-radius: 10px;
+      padding: 25px 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      width: 300px;
+      text-align: left;
+      position: relative;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 32px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .unit {
+      font-size: 14px;
+      color: gray;
+      margin-left: 5px;
+    }
+
+    .description {
+      color: gray;
+      margin-bottom: 20px;
+    }
+
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px 0;
+    }
+
+    .features li::before {
+      content: "✔️";
+      margin-right: 10px;
+      color: green;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+      border: none;
+    }
+
+    .btn.green {
+      background: #00c853;
+      color: #fff;
+    }
+
+    .btn.orange {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: #fff;
+    }
+
+    .card.popular {
+      border: 2px solid #d100aa;
+      position: relative;
+    }
+
+    .card.popular .badge {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: #fff;
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .testimonial-section {
+      background: #fff;
+      padding: 60px 20px;
+      text-align: center;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    .testimonial-heading h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-heading .highlight {
+      color: #d100aa;
+    }
+
+    .testimonial-heading p {
+      font-size: 1.1rem;
+      color: #666;
+      margin-bottom: 40px;
+    }
+
+    /* Stats */
+    .testimonial-stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .stat h3 {
+      color: #d100aa;
+      font-size: 2rem;
+      margin-bottom: 5px;
+    }
+
+    .stat p {
+      color: #444;
+    }
+
+    /* Cards */
+    .testimonial-cards {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .testimonial-card {
+      background: #fff0f5;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+      padding: 20px;
+      max-width: 350px;
+      flex: 1 1 300px;
+      text-align: left;
+    }
+
+    .stars {
+      color: #d100aa;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-card p {
+      color: #333;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .avatar {
+      background: #d100aa;
+      color: white;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .footer-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding: 2rem 1.2rem 1.5rem;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem 1.2rem 0.7rem;
+        align-items: flex-start;
+      }
+      .footer-bottom .footer-legal a {
+        margin: 0 1rem 0 0;
+      }
+      .side-nav {
+        z-index: 1001;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px; /* match your header height */
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+  </style>
+  <body>
+    <header>
+      <!-- Logo / Home -->
+      <a href="#" class="logo">
+        <img
+          src="assets/logos/homeSchoolingNewLogo1.jpg"
+          alt="HomeSchooling Logo"
+        />
+        <span class="logo-name">homeSchooling</span>
+      </a>
+
+      <!-- Hamburger Toggle: only one button for open/close -->
+      <button class="menu-toggle" aria-label="Main Menu" aria-expanded="false">
+        <svg viewBox="0 0 100 100">
+          <path
+            class="line line1"
+            d="M 20,29.000046 H 80.000231 C 80.000231,29.000046 94.498839,28.817352 94.532987,66.711331 94.543142,77.980673 90.966081,81.670246 85.259173,81.668997 79.552261,81.667751 75.000211,74.999942 75.000211,74.999942 L 25.000021,25.000058"
+          />
+          <path class="line line2" d="M 20,50 H 80" />
+          <path
+            class="line line3"
+            d="M 20,70.999954 H 80.000231 C 80.000231,70.999954 94.498839,71.182648 94.532987,33.288669 94.543142,22.019327 90.966081,18.329754 85.259173,18.331003 79.552261,18.332249 75.000211,25.000058 75.000211,25.000058 L 25.000021,74.999942"
+          />
+        </svg>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="header-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+        <div class="header-actions">
+          <a href="Explore/explore.html" class="sign-in-btn">
+            <i class="fa-brands fa-wpexplorer"></i> Explore
+          </a>
+          <a href="loginPage/login.html" class="sign-in-btn">
+            <i class="fa-solid fa-right-to-bracket"></i> Login
+          </a>
+          <a href="signupPage/generalSignup.html" class="sign-in-btn">
+            <i class="fa-regular fa-user"></i> Signup
+          </a>
+        </div>
+      </nav>
+
+      <!-- Side Navbar (hidden by default, visible on mobile) -->
+      <nav class="side-navbar" aria-label="Mobile Navigation" tabindex="-1">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+        <div class="header-actions">
+          <a href="Explore/explore.html" class="sign-in-btn">
+            <i class="fa-brands fa-wpexplorer"></i> Explore
+          </a>
+          <a href="loginPage/login.html" class="sign-in-btn">
+            <i class="fa-solid fa-right-to-bracket"></i> Login
+          </a>
+          <a href="signupPage/generalSignup.html" class="sign-in-btn">
+            <i class="fa-regular fa-user"></i> Signup
+          </a>
+        </div>
+      </nav>
+    </header>
+    <!-- Overlay covers page when menu is open -->
+    <div class="overlay"></div>
+
+    <main style="margin-top: 60px">
+      <section class="hero">
+        <div class="hero-content">
+          <span class="badge">India's Largest Learning Network</span>
+          <h1>
+            Smart Learning for
+            <span class="highlight">CBSE, Math<br />& Science</span>
+          </h1>
+          <p>
+            Join thousands of students learning with verified tutors.
+            Personalized sessions, proven results, trusted by millions.
+          </p>
+          <div class="stats">
+            <span
+              ><i class="fas fa-chalkboard-teacher"></i> 10,000+ Tutors</span
+            >
+            <span><i class="fas fa-user-graduate"></i> 5M+ Students</span>
+            <span><i class="fas fa-star"></i> 4.8/5 Rating</span>
+          </div>
+          <div class="hero-buttons">
+            <a href="demoClass/demoClass.html" class="btn book"
+              ><i class="fa-solid fa-phone-volume"></i> Book Free Demo Class</a
+            >
+            <a href="#" class="btn outline"
+              ><i class="fa-solid fa-circle-play"></i> Watch How It Works</a
+            >
+          </div>
+        </div>
+        <div class="hero-image">
+          <img
+            src="assets/images/hero-secion-image.jpg"
+            alt="Students Learning"
+          />
+          <span class="rating-badge"
+            ><i class="fas fa-star"></i> 4.8 Rating</span
+          >
+          <span class="success-badge">✅ 98% Success Rate</span>
+        </div>
+      </section>
+
+      <!-- Section one -->
+      <section
+        id="features"
+        class="why-choose"
+        style="background: linear-gradient(to right, #c3aed6, #fbc3bc)"
+      >
+        <div class="container">
+          <h2><span>Why Choose</span> <strong>homeSchooling?</strong></h2>
+          <p class="subheading">
+            Experience the perfect blend of technology and personalized teaching
+            that helps students excel in their studies.
+          </p>
+          <div class="features-grid" id="features-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Section two -->
+    <section class="comparison-section">
+      <h2>Why We're Better Than Traditional Methods</h2>
+      <div class="table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Features</th>
+              <th class="hs">homeSchooling</th>
+              <th>Home Tutors</th>
+              <th>Generic Apps</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Live Interactive Classes</td>
+              <td>✅</td>
+              <td>✅</td>
+              <td>❌</td>
+            </tr>
+            <tr>
+              <td>Small Batch Size</td>
+              <td>✅</td>
+              <td>❌</td>
+              <td>❌</td>
+            </tr>
+            <tr>
+              <td>24×7 Support</td>
+              <td>✅</td>
+              <td>❌</td>
+              <td>❌</td>
+            </tr>
+            <tr>
+              <td>Progress Tracking</td>
+              <td>✅</td>
+              <td>❌</td>
+              <td>⚠️</td>
+            </tr>
+            <tr>
+              <td>Affordable Pricing</td>
+              <td>✅</td>
+              <td>❌</td>
+              <td>✅</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section three -->
+    <section
+      class="how-it-works"
+      id="how-it-works"
+      style="background: linear-gradient(to right, #c3aed6, #fbc3bc)"
+    >
+      <h2><span>How It</span> Works</h2>
+      <p>
+        Get started with homeSchooling in just 3 simple steps. It's quick, easy,
+        and completely risk-free.
+      </p>
+
+      <div class="steps">
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="icon"><i class="fa-solid fa-calendar-days"></i></div>
+          <h3>Book a Free Demo Class</h3>
+          <p>
+            Choose your subject and preferred time slot for a free trial session
+          </p>
+          <ul>
+            <li>➤ Select subject & grade</li>
+            <li>➤ Pick convenient time</li>
+            <li>➤ Get instant confirmation</li>
+          </ul>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="icon"><i class="fa-solid fa-video"></i></div>
+          <h3>Join Live Demo Class</h3>
+          <p>Experience our teaching methodology with a qualified tutor</p>
+          <ul>
+            <li>➤ Interactive live session</li>
+            <li>➤ Meet your tutor</li>
+            <li>➤ Experience our platform</li>
+          </ul>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="icon"><i class="fa-solid fa-credit-card"></i></div>
+          <h3>Pay and Start Learning</h3>
+          <p>Choose your plan and begin your learning journey with us</p>
+          <ul>
+            <li>➤ Secure payment options</li>
+            <li>➤ Flexible plans</li>
+            <li>➤ Instant access</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section four -->
+    <section class="trust-section">
+      <h2>Why Students & Parents Trust Us</h2>
+
+      <div class="trust-icons">
+        <div class="trust-item">
+          <i class="fa-solid fa-lock"></i>
+          <h3>Secure Payments</h3>
+          <p>SSL encrypted transactions</p>
+        </div>
+        <div class="trust-item">
+          <i class="fa-solid fa-circle-check"></i>
+          <h3>Verified Tutors</h3>
+          <p>Background checked educators</p>
+        </div>
+        <div class="trust-item">
+          <i class="fa-solid fa-star"></i>
+          <h3>Student Reviews</h3>
+          <p>Transparent feedback system</p>
+        </div>
+        <div class="trust-item">
+          <i class="fa-solid fa-shuffle"></i>
+          <h3>Transparent Process</h3>
+          <p>No hidden fees or charges</p>
+        </div>
+      </div>
+
+      <div class="cta-button">
+        <button>
+          <i class="fa-solid fa-calendar-days"></i>
+          Start Your Free Demo Today
+        </button>
+      </div>
+    </section>
+
+    <!-- Section five categories -->
+    <section
+      class="categories-section"
+      id="categories"
+      style="background: linear-gradient(to right, #c3aed6, #fbc3bc)"
+    >
+      <h2>
+        <strong>Explore Learning</strong>
+        <span class="highlight">Categories</span>
+      </h2>
+      <p class="subtitle">
+        From core academics to creative skills, find expert tutors for every
+        subject and learning goal.
+      </p>
+
+      <div class="category-cards" id="category-cards" role="list">
+        <!-- Category Card Example -->
+        <div class="category-card">
+          <!-- Categories goes here -->
+        </div>
+
+        <!-- Repeat cards for Science, Languages, etc. -->
+        <!-- You can replicate and change content inside each .category-card -->
+      </div>
+    </section>
+
+    <!-- Section six Popular categories -->
+    <section class="popular-categories">
+      <h2>Most Popular Categories</h2>
+      <div class="popular-grid">
+        <!-- Mathematics Card -->
+        <div class="popular-card">
+          <div class="icon-wrapper">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <h3>Mathematics</h3>
+          <p>2,500+ Tutors</p>
+          <button>Explore Now</button>
+        </div>
+
+        <!-- Science Card -->
+        <div class="popular-card">
+          <div class="icon-wrapper">
+            <i class="fas fa-flask"></i>
+          </div>
+          <h3>Science</h3>
+          <p>1,800+ Tutors</p>
+          <button>Explore Now</button>
+        </div>
+
+        <!-- Competitive Exams Card -->
+        <div class="popular-card">
+          <div class="icon-wrapper">
+            <i class="fas fa-trophy"></i>
+          </div>
+          <h3>Competitive Exams</h3>
+          <p>3,000+ Tutors</p>
+          <button>Explore Now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section seven Pricing Section -->
+    <section
+      class="pricing-section"
+      id="pricing"
+      style="background: linear-gradient(to right, #c3aed6, #fbc3bc)"
+    >
+      <div class="container">
+        <h2>
+          <span>Simple, Transparent</span>
+          <span class="highlight">Pricing</span>
+        </h2>
+        <p class="subheading">
+          Choose the plan that works best for your learning goals. No hidden
+          fees, cancel anytime.
+        </p>
+
+        <div class="pricing-cards">
+          <!-- Starter Plan -->
+          <div class="card">
+            <h3>Starter</h3>
+            <div class="price">₹145<span class="unit">/per session</span></div>
+            <p class="description">Perfect for trying out our platform</p>
+            <ul class="features">
+              <li>1-on-1 live sessions</li>
+              <li>CBSE curriculum aligned</li>
+              <li>Doubt clearing support</li>
+              <li>Basic progress tracking</li>
+              <li>Mobile app access</li>
+            </ul>
+            <button class="btn green">📞 Start Free Demo</button>
+          </div>
+
+          <!-- Popular Plan -->
+          <div class="card popular">
+            <div class="badge">⭐ Most Popular</div>
+            <h3>Popular</h3>
+            <div class="price">₹2,499<span class="unit">/per month</span></div>
+            <p class="description">Most chosen by students & parents</p>
+            <ul class="features">
+              <li>8 live sessions per month</li>
+              <li>Small batch classes (max 15)</li>
+              <li>24×7 doubt support</li>
+              <li>Weekly progress tests</li>
+              <li>Parent dashboard access</li>
+              <li>Study material included</li>
+              <li>Academic coordinator support</li>
+            </ul>
+            <button class="btn orange">📞 Get Started</button>
+          </div>
+
+          <!-- Premium Plan -->
+          <div class="card">
+            <h3>Premium</h3>
+            <div class="price">₹4,999<span class="unit">/per month</span></div>
+            <p class="description">Complete learning solution</p>
+            <ul class="features">
+              <li>Unlimited live sessions</li>
+              <li>1-on-1 personalized sessions</li>
+              <li>Priority doubt clearing</li>
+              <li>Daily progress tracking</li>
+              <li>Mock tests & assessments</li>
+              <li>Career counseling</li>
+              <li>Exam strategy sessions</li>
+              <li>Dedicated academic mentor</li>
+            </ul>
+            <button class="btn green">📞 Go Premium</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Eight Riview  -->
+
+    <section class="testimonial-section" id="reviews">
+      <div class="testimonial-heading">
+        <h2>
+          <strong>What Students & Parents</strong>
+          <span class="highlight">Say About Us</span>
+        </h2>
+        <p>
+          Real stories from real families who have transformed their learning
+          experience with <strong>homeSchooling</strong>.
+        </p>
+      </div>
+
+      <div class="testimonial-stats">
+        <div class="stat">
+          <h3>4.8/5</h3>
+          <p>Average Rating</p>
+        </div>
+        <div class="stat">
+          <h3>10,000+</h3>
+          <p>Happy Students</p>
+        </div>
+        <div class="stat">
+          <h3>5,000+</h3>
+          <p>Parent Reviews</p>
+        </div>
+        <div class="stat">
+          <h3>98%</h3>
+          <p>Success Rate</p>
+        </div>
+      </div>
+
+      <div class="testimonial-cards">
+        <!-- Reviews goes here -->
+      </div>
+    </section>
+
+    <footer class="footer-section">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <a href="#" class="footer-logo">
+            <i class="fas fa-book-open"></i> homeSchooling
+          </a>
+          <p>
+            India’s largest learning network connecting students with qualified
+            tutors. Quality education, personalized learning, proven results.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">How It Works</a></li>
+            <li><a href="#">Categories</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Testimonials</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Popular Categories</h4>
+          <ul>
+            <li><a href="#">Mathematics</a></li>
+            <li><a href="#">Science</a></li>
+            <li><a href="#">Languages</a></li>
+            <li><a href="#">Competitive Exams</a></li>
+            <li><a href="#">CBSE Curriculum</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Get Started</h4>
+          <a
+            href="demoClass/demoClass.html"
+            class="btn book"
+            style="width: 200px"
+            >Book Free Demo</a
+          >
+          <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+          <p><i class="fas fa-envelope"></i> support@homeschooling.in</p>
+          <p><i class="fas fa-map-marker-alt"></i> Coimbatore, Tamil Nadu</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          © <span class="display-year"></span> homeSchooling. All rights
+          reserved.
+        </p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="animation.js"></script>
+     
+  </body>
+  <script>
+    const time = new Date();
+    let year = time.getFullYear();
+    document.querySelector(".display-year").textContent = year;
+
+    // Hamburger navigation toggle for tablets/mobiles
+
+    const nav = document.querySelector("nav");
+    const categoryCards = document.getElementById("category-cards");
+    const featuresCards = document.getElementById("features-grid");
+
+    // Professional Hamburger/Side Navbar Toggle Functionality
+    const menuToggle = document.querySelector(".menu-toggle");
+    const sideNavbar = document.querySelector(".side-navbar");
+    const overlay = document.querySelector(".overlay");
+
+    // Lock or unlock body scroll
+    function lockBody(lock) {
+      if (lock) document.body.classList.add("lock-scroll");
+      else document.body.classList.remove("lock-scroll");
+    }
+
+    // Open Side Navbar
+    function openSideNavbar() {
+      menuToggle.classList.add("opened");
+      menuToggle.setAttribute("aria-expanded", "true");
+      sideNavbar.classList.add("active");
+      overlay.classList.add("active");
+      lockBody(true);
+      sideNavbar.focus();
+    }
+    // Close Side Navbar
+    function closeSideNavbar() {
+      menuToggle.classList.remove("opened");
+      menuToggle.setAttribute("aria-expanded", "false");
+      sideNavbar.classList.remove("active");
+      overlay.classList.remove("active");
+      lockBody(false);
+      menuToggle.focus();
+    }
+
+    // Toggle navbar with hamburger
+    menuToggle.addEventListener("click", function () {
+      if (sideNavbar.classList.contains("active")) {
+        closeSideNavbar();
+      } else {
+        openSideNavbar();
+      }
+    });
+
+    // Overlay click closes navbar
+    overlay.addEventListener("click", closeSideNavbar);
+
+    // Accessibility: ESC closes side navbar
+    document.addEventListener("keydown", function (e) {
+      if (
+        sideNavbar.classList.contains("active") &&
+        (e.key === "Escape" || e.keyCode === 27)
+      ) {
+        closeSideNavbar();
+      }
+    });
+
+    // Better mobile UX: close menu on nav link click (optional, for one-page sites)
+    sideNavbar.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", closeSideNavbar);
+    });
+
+    fetch("./data/categories.json")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch categories");
+        }
+        return response.json();
+      })
+      .then((categories) => {
+        categoryCards.innerHTML = categories
+          .map((category, index) => {
+            return `
+        <div class="category-card">
+      <div class="icon-badge">
+        <span class="icon">${category.icon}</span>
+        <span class="badge">Popular</span>
+      </div>
+      <h3 class="subject-title">${category.subjectTitle}</h3>
+      <p class="subject-description">${category.subjectDescription}</p>
+      <div class="tags">
+        <span>${category.span1}</span>
+        <span>${category.span2}</span>
+        <span>${category.span3}</span>
+      </div>
+      <p class="info">${category.info}<span class="rating">${category.rating}</span></p>
+      <button>Find Tutors</button>
+    </div>
+        `;
+          })
+          .join("");
+      })
+      .catch((error) => {
+        console.error("Error loading categories:", error);
+      });
+
+    fetch("./data/features.json")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch features");
+        }
+        return response.json();
+      })
+      .then((features) => {
+        featuresCards.innerHTML = features
+          .map((feature, index) => {
+            return `
+     <div class="feature-card">
+              <div class="icon"><i class="${feature.icon}"></i></div>
+              <span class="badge">${feature.badge}</span>
+              <h4 class="feature-card-name">${feature.featureName}</h4>
+              <p class="feature-card-description">${feature.featureDescription}</p>
+            </div>
+    `;
+          })
+          .join("");
+      })
+      .catch((error) => {
+        console.log("Error loading features:", error);
+      });
+
+    const testmonialCards = document.querySelector(".testimonial-cards");
+
+    fetch("./data/review.json")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch features");
+        }
+        return response.json();
+      })
+      .then((reviews) => {
+        testmonialCards.innerHTML = reviews
+          .map((review, index) => {
+            return `
+     <div class="testimonial-card">
+      <div class="stars">${review.stars}</div>
+      <p>${review.description}</p>
+      <div class="author">
+        <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        <div>
+          <strong>${review.name}</strong><br>
+          <span>${review.role}</span>
+        </div>
+      </div>
+    </div>
+    `;
+          })
+          .join("");
+      })
+      .catch((error) => {
+        console.log("Error loading features:", error);
+      });
+
+    // Close mobile menu when a nav link is clicked
+    document.querySelectorAll('nav a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", function () {
+        // Optional: Scroll behavior logging
+        console.log("Link clicked:", this.getAttribute("href"));
+
+        // Close nav (if using a class to toggle)
+        document.querySelector("nav").classList.remove("active");
+        document.querySelector(".menu-toggle").classList.remove("active");
+
+        // If you use an overlay
+        const overlay = document.getElementById("overlay");
+        if (overlay) overlay.style.display = "none";
+      });
+    });
+  </script>
+</html>

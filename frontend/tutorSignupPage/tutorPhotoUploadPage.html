@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../assets/logos/homeSchoolingHeadImage.png" />
+    <title>HomeSchooling - India's Learning Network</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #c3aed6, #fbc3bc);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      padding-top: 80px;
+      justify-content: center;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background-color: #fff;
+      box-shadow: rgba(50, 50, 93, 0.08) 0px 4px 16px 0px;
+      padding: 1rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #d100aa; /* magenta from gradient */
+      text-decoration: none;
+      gap: 0.5rem;
+    }
+    .logo img {
+      height: 48px;
+      width: 64px;
+      object-fit: contain;
+    }
+
+    @media only screen and (max-width: 768px) {
+      /* CSS for screens 768px wide or less mobile and tablets */
+
+      .sign-in-btn {
+        font-size: 0.8rem;
+      }
+      .book-demo-btn {
+        font-size: 0.8rem;
+        padding: 9px;
+      }
+
+      .logo {
+        font-size: 1rem;
+      }
+
+      .header-nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    .terms {
+      font-size: 0.8rem;
+      color: #555;
+      margin-top: 10px;
+    }
+    .terms a {
+      color: blue;
+      text-decoration: none;
+    }
+
+    /* Footer section */
+
+    /* ===== Footer Section (from generalSignup.css) ===== */
+    footer {
+      background: #0a0a23;
+      color: #fff;
+      width: 100%;
+      margin-top: 0px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 2.3rem;
+      border-bottom: 1px solid #222;
+      padding: 3rem 3rem 2rem;
+    }
+
+    .footer-logo {
+      color: #d100aa;
+      font-weight: 700;
+      font-size: 1.22rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-brand p {
+      margin: 1rem 0 1.3rem;
+      font-size: 0.97rem;
+      color: #ccc;
+      line-height: 1.5;
+    }
+
+    .footer-brand .social-icons {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: #ccc;
+      font-size: 1.15rem;
+      transition:
+        color 0.23s,
+        background 0.23s;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      color: #fff;
+      background: #d100aa;
+    }
+
+    .footer-links h4,
+    .footer-contact h4 {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links ul li a {
+      color: #ccc;
+      font-size: 0.97rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links ul li a:hover {
+      color: #d100aa;
+    }
+
+    .footer-contact .btn.book {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: #fff;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .footer-contact p {
+      font-size: 0.98rem;
+      margin: 0.35rem 0;
+      color: #ccc;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-contact i {
+      margin-right: 0.5rem;
+      color: #d100aa;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 1.5rem 3rem 0.7rem;
+      font-size: 0.91rem;
+      color: #aaa;
+    }
+
+    .footer-bottom .footer-legal a {
+      color: #aaa;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      transition: color 0.19s;
+    }
+
+    .footer-bottom .footer-legal a:hover {
+      color: #d100aa;
+    }
+
+    /* Photo uploading section css goes here */
+    .photo-upload-section {
+      margin-top: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+
+      display: flex;
+      justify-content: center;
+      padding: 40px 30px;
+      background: #f5f5f5;
+    }
+
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .step {
+      background-color: #d100aa;
+      color: #ffff;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 10px;
+      font-weight: 600;
+    }
+
+    .step.active {
+      background-color: #ffa726;
+      color: white;
+    }
+
+    .upload-container {
+      background: #fff;
+      padding: 30px;
+      max-width: 600px;
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .upload-container h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtext {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 1.5rem;
+    }
+
+    .photo-box {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 1rem;
+      border: 2px dashed #ccc;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .photo-box img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      opacity: 0.5;
+    }
+
+    .upload-btn {
+      display: inline-block;
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .upload-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 1rem;
+    }
+
+    hr {
+      margin: 30px 0;
+      border: none;
+      border-top: 1px solid #ddd;
+    }
+
+    .guidelines h4 {
+      text-align: left;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .guidelines ul {
+      text-align: left;
+      padding-left: 20px;
+      color: #444;
+      font-size: 0.95rem;
+    }
+
+    .guidelines li {
+      margin-bottom: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .upload-container {
+        padding: 20px;
+      }
+
+      .photo-box {
+        width: 100px;
+        height: 100px;
+      }
+
+      .photo-box img {
+        width: 60px;
+        height: 60px;
+      }
+    }
+
+    .save-button {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 20px;
+      margin-top: 30px;
+    }
+  </style>
+  <body>
+    <!-- Header section -->
+    <header class="header-top">
+      <a href="../index.html" class="logo">
+        <img
+          src="../assets/logos/homeSchoolingNewLogo1.jpg"
+          alt="HomeSchooling Logo"
+          style="border-radius: 10px"
+        />
+        <span class="logo-name" style="color: #d100aa">homeSchooling</span>
+      </a>
+    </header>
+
+    <!-- Demo Class Booking Section, photo uploading section -->
+
+    <form onsubmit="handlePhotoUpload(event)">
+      <section class="photo-upload-section">
+        <div class="upload-container">
+          <div class="step-indicator">
+            <div class="step">✓</div>
+            <div class="step">✓</div>
+            <div class="step active">3</div>
+          </div>
+          <h3>Profile Photo</h3>
+          <p class="subtext">
+            Please upload a good quality, professional and smiling picture of
+            yours.
+          </p>
+
+          <div class="photo-box">
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+              alt="Default Profile"
+            />
+          </div>
+
+          <!-- ✅ Added name="profilePhoto" -->
+          <input type="file" id="uploadPhoto" name="profilePhoto" hidden />
+          <label for="uploadPhoto" class="upload-btn">Upload New Photo</label>
+
+          <p class="note">
+            Photo size should be at least 100px wide and up to 10MB. Formats:
+            .jpg, .png, .gif, .bmp
+          </p>
+
+          <hr />
+
+          <div class="guidelines">
+            <h4>Profile Photo Acceptance Guidelines</h4>
+            <ul>
+              <li>Must be your front-facing Photo (no side face).</li>
+              <li>Must be good quality (not blurred).</li>
+              <li>No contact number or text on your Photo.</li>
+            </ul>
+          </div>
+
+          <button class="save-button" type="submit">Save</button>
+        </div>
+      </section>
+    </form>
+
+    <!-- Footer Section -->
+    <footer class="footer-section" id="contact">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <a href="#" class="footer-logo">
+            <i class="fas fa-book-open"></i> homeSchooling
+          </a>
+          <p>
+            India’s largest learning network connecting students with qualified
+            tutors. Quality education, personalized learning, proven results.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Popular Categories</h4>
+          <ul>
+            <li><a href="#">Mathematics</a></li>
+            <li><a href="#">Science</a></li>
+            <li><a href="#">Languages</a></li>
+            <li><a href="#">Competitive Exams</a></li>
+            <li><a href="#">CBSE Curriculum</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Get Started</h4>
+          <a href="../demoClass/demoClass.html" class="btn book"
+            >Book Free Demo</a
+          >
+          <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+          <p><i class="fas fa-envelope"></i> support@homeschooling.in</p>
+          <p><i class="fas fa-map-marker-alt"></i> Coimbatore, Tamil Nadu</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          © <span class="display-year"></span> homeSchooling. All rights
+          reserved.
+        </p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="../animation.js"></script>
+  </body>
+  <script>    // Handle photo upload form submission without backend
+    function handlePhotoUpload(event) {
+      event.preventDefault();
+      const photoInput = document.getElementById("uploadPhoto");
+
+      if (photoInput && photoInput.files && photoInput.files[0]) {
+        alert("Profile photo selected successfully! Opening your tutor dashboard.");
+        window.location.href = "../TutorDashboard/tutorCourse.html";
+      } else {
+        alert("Please select a photo to upload.");
+      }
+    }
+    const time = new Date();
+    let year = time.getFullYear();
+    document.querySelector(".display-year").textContent = year;
+
+    const uploadInput = document.getElementById("uploadPhoto");
+    const photoBox = document.querySelector(".photo-box img");
+
+    uploadInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        photoBox.src = URL.createObjectURL(file);
+        photoBox.style.opacity = 1;
+      }
+    });
+  </script>
+</html>

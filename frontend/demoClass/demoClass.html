@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../assets/logos/homeSchoolingHeadImage.png" />
+    <title>HomeSchooling - India's Learning Network</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      .sign-in-btn {
+        font-size: 0.8rem;
+        padding: 0.35rem 0.8rem;
+        background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+        border-radius: 8px;
+        font-weight: 500;
+        color: #faf9f9;
+        transition: box-shadow 0.2s;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        margin-left: 10px;
+      }
+      .sign-in-btn:hover {
+        background: #e63889;
+      }
+
+      :root {
+        --primary: #d100aa;
+        --bg-gradient: linear-gradient(to right, #c3aed6, #fbc3bc);
+        --btn-gradient: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+        --text-dark: #1a1a1a;
+        --text-light: #fff;
+        --card-bg: #ffffff;
+        --gray-bg: #f4f4f4;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: var(--gray-bg);
+        color: var(--text-dark);
+        line-height: 1.6;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* ================= HEADER ================= */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background-color: #fff;
+        box-shadow: rgba(50, 50, 93, 0.08) 0px 4px 16px 0px;
+        padding: 1rem 2.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: var(--primary);
+        gap: 0.5rem;
+      }
+      .logo img {
+        height: 48px;
+        width: 64px;
+        object-fit: contain;
+        border-radius: 10px;
+      }
+
+      @media only screen and (max-width: 768px) {
+        .logo {
+          font-size: 1rem;
+        }
+        .header-nav {
+          display: none;
+        }
+        .menu-toggle {
+          display: block;
+        }
+      }
+
+      /* ================= HERO ================= */
+      .hero {
+        margin-top: 80px; /* avoid overlap with fixed header */
+        background: var(--bg-gradient);
+        text-align: center;
+        padding: 4rem 1rem;
+        color: var(--text-light);
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+      }
+      .hero button {
+        background: var(--btn-gradient);
+        color: #fff;
+        border: none;
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .hero button:hover {
+        opacity: 0.9;
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 1.8rem;
+        }
+      }
+
+      /* ================= HIGHLIGHTS ================= */
+      .highlights {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+        padding: 3rem 1rem;
+        background: #fff;
+      }
+      .highlight-card {
+        background: var(--card-bg);
+        padding: 1.5rem;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 4px 12px 0 #d100aa;
+        font-weight: 500;
+      }
+
+      /* ================= FORM ================= */
+      .form-section {
+        padding: 3rem 1rem;
+        background: var(--gray-bg);
+        display: flex;
+        justify-content: center;
+      }
+      .form-card {
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 15px;
+        max-width: 600px;
+        width: 100%;
+        box-shadow: 0 4px 12px 0 #d100aa;
+      }
+      .form-card h2 {
+        margin-bottom: 1rem;
+        text-align: center;
+        color: var(--primary);
+      }
+      .form-card input,
+      .form-card select {
+        width: 100%;
+        padding: 0.8rem;
+        margin: 0.5rem 0 1rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+      }
+      .form-card button {
+        width: 100%;
+        padding: 0.8rem;
+        border: none;
+        background: var(--btn-gradient);
+        color: white;
+        font-size: 1rem;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .form-card button:hover {
+        opacity: 0.9;
+      }
+
+      /* ================= HOW IT WORKS ================= */
+      .steps {
+        padding: 3rem 1rem;
+        background: #fff;
+      }
+      .steps h2 {
+        text-align: center;
+        margin-bottom: 2rem;
+        color: var(--primary);
+      }
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+      .step {
+        background: var(--card-bg);
+        padding: 1.5rem;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 4px 12px 0 #d100aa;
+      }
+
+      /* ================= TESTIMONIALS ================= */
+      .testimonials {
+        padding: 3rem 1rem;
+        background: var(--gray-bg);
+        text-align: center;
+      }
+      .testimonials h2 {
+        color: var(--primary);
+        margin-bottom: 2rem;
+      }
+      .testimonial-card {
+        background: var(--card-bg);
+        padding: 1.5rem;
+        border-radius: 12px;
+        max-width: 400px;
+        margin: 1rem auto;
+        box-shadow: 0 4px 12px 0 #d100aa;
+      }
+
+      /* ================= FAQ ================= */
+      .faq {
+        padding: 3rem 1rem;
+        background: #fff;
+      }
+      .faq h2 {
+        text-align: center;
+        margin-bottom: 2rem;
+        color: var(--primary);
+      }
+      .faq-item {
+        margin-bottom: 1rem;
+      }
+      .faq-item h3 {
+        font-size: 1rem;
+        cursor: pointer;
+        margin: 0;
+        padding: 0.8rem;
+        background: var(--gray-bg);
+        border-radius: 8px;
+      }
+      .faq-item p {
+        display: none;
+        padding: 0.8rem;
+        margin: 0;
+        background: #fafafa;
+        border-left: 3px solid var(--primary);
+      }
+
+      /* ================= CTA ================= */
+      .cta {
+        text-align: center;
+        padding: 3rem 1rem;
+        background: var(--bg-gradient);
+        color: #fff;
+      }
+      .cta h2 {
+        margin-bottom: 1rem;
+      }
+      .cta button {
+        background: var(--btn-gradient);
+        border: none;
+        padding: 0.8rem 1.5rem;
+        border-radius: 25px;
+        color: #fff;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      /* ================= FOOTER ================= */
+      footer {
+        background: #0a0a23;
+        color: #fff;
+        width: 100%;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 2.3rem;
+        border-bottom: 1px solid #222;
+        padding: 3rem 3rem 2rem;
+      }
+
+      .footer-logo {
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 1.22rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .footer-brand p {
+        margin: 1rem 0 1.3rem;
+        font-size: 0.97rem;
+        color: #ccc;
+        line-height: 1.5;
+      }
+
+      .footer-brand .social-icons {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .social-icons a {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ccc;
+        font-size: 1.15rem;
+        transition:
+          color 0.23s,
+          background 0.23s;
+      }
+      .social-icons a:hover {
+        color: #fff;
+        background: var(--primary);
+      }
+
+      .footer-links h4,
+      .footer-contact h4 {
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      .footer-links ul {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links ul li {
+        margin-bottom: 0.5rem;
+      }
+      .footer-links ul li a {
+        color: #ccc;
+        font-size: 0.97rem;
+        transition: color 0.2s;
+      }
+      .footer-links ul li a:hover {
+        color: var(--primary);
+      }
+
+      .footer-contact .btn.book {
+        background: var(--btn-gradient);
+        color: #fff;
+        padding: 0.6rem 1rem;
+        border-radius: 6px;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        display: inline-block;
+      }
+
+      .footer-contact p {
+        font-size: 0.98rem;
+        margin: 0.35rem 0;
+        color: #ccc;
+        display: flex;
+        align-items: center;
+      }
+
+      .footer-contact i {
+        margin-right: 0.5rem;
+        color: var(--primary);
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding: 1.5rem 3rem 0.7rem;
+        font-size: 0.91rem;
+        color: #aaa;
+      }
+      .footer-bottom .footer-legal a {
+        color: #aaa;
+        margin-left: 1.5rem;
+        transition: color 0.19s;
+      }
+      .footer-bottom .footer-legal a:hover {
+        color: var(--primary);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header-top">
+      <a href="../index.html" class="logo">
+        <img
+          src="../assets/logos/homeSchoolingNewLogo1.jpg"
+          alt="HomeSchooling Logo"
+        />
+        <span class="logo-name">homeSchooling</span>
+      </a>
+
+      <div class="header-actions">
+        <a href="../index.html" class="sign-in-btn">
+          <i class="fa-solid fa-house"></i> Home
+        </a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Book Your Free Demo Class Today!</h1>
+      <p>
+        Experience interactive learning with expert tutors before you enroll.
+      </p>
+      <button
+        onclick="
+          document
+            .getElementById('demoForm')
+            .scrollIntoView({ behavior: 'smooth' })
+        "
+      >
+        Book Now
+      </button>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section class="highlights">
+      <div class="highlight-card">✅ Free 30-minute live class</div>
+      <div class="highlight-card">✅ Personalized learning</div>
+      <div class="highlight-card">✅ Meet expert tutors</div>
+      <div class="highlight-card">✅ No payment required</div>
+    </section>
+
+    <!-- FORM -->
+    <section class="form-section" id="demoForm">
+      <div class="form-card">
+        <h2>Book Free Demo</h2>
+        <form onsubmit="handleDemoBooking(event)">
+          <input type="text" placeholder="Full Name" required />
+          <input type="email" placeholder="Email" required />
+          <input type="tel" placeholder="Phone Number" required />
+          <select required>
+            <option value="">Select Subject</option>
+            <option>Mathematics</option>
+            <option>Science</option>
+            <option>English</option>
+            <option>Competitive Exams</option>
+          </select>
+          <input type="date" required />
+          <input type="time" required />
+          <button type="submit">Book Demo</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="steps">
+      <h2>How It Works</h2>
+      <div class="steps-grid">
+        <div class="step">1️⃣ Fill the form</div>
+        <div class="step">2️⃣ Get confirmation</div>
+        <div class="step">3️⃣ Join free class</div>
+        <div class="step">4️⃣ Start learning</div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+      <h2>What Students Say</h2>
+      <div class="testimonial-card">
+        “The demo class was amazing. I understood concepts clearly. Excited to
+        join!”
+      </div>
+      <div class="testimonial-card">
+        “Teachers are very friendly and explained everything step by step.”
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3 onclick="toggleFaq(this)">Is the demo really free?</h3>
+        <p>Yes! The demo is completely free. No hidden charges.</p>
+      </div>
+      <div class="faq-item">
+        <h3 onclick="toggleFaq(this)">How long is the demo class?</h3>
+        <p>Each demo class is 30 minutes long.</p>
+      </div>
+      <div class="faq-item">
+        <h3 onclick="toggleFaq(this)">Can I choose my subject?</h3>
+        <p>Yes, you can select your subject of interest in the booking form.</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <h2>Don’t Miss Out – Book Your Free Demo Now!</h2>
+      <button
+        onclick="
+          document
+            .getElementById('demoForm')
+            .scrollIntoView({ behavior: 'smooth' })
+        "
+      >
+        Book Demo
+      </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section" id="contact">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <a href="#" class="footer-logo"
+            ><i class="fas fa-book-open"></i> homeSchooling</a
+          >
+          <p>
+            India’s largest learning network connecting students with qualified
+            tutors. Quality education, personalized learning, proven results.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Popular Categories</h4>
+          <ul>
+            <li><a href="#">Mathematics</a></li>
+            <li><a href="#">Science</a></li>
+            <li><a href="#">Languages</a></li>
+            <li><a href="#">Competitive Exams</a></li>
+            <li><a href="#">CBSE Curriculum</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Get Started</h4>
+          <a href="../signupPage/generalSignup.html" class="btn book"
+            >Join with us</a
+          >
+          <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+          <p><i class="fas fa-envelope"></i> support@homeschooling.in</p>
+          <p><i class="fas fa-map-marker-alt"></i> Coimbatore, Tamil Nadu</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          © <span class="display-year"></span> homeSchooling. All rights
+          reserved.
+        </p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function toggleFaq(element) {
+        const p = element.nextElementSibling;
+        p.style.display = p.style.display === "block" ? "none" : "block";
+      }
+      // auto-update year
+      document.querySelector(".display-year").textContent =
+        new Date().getFullYear();
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+      function handleDemoBooking(event) {
+        event.preventDefault();
+        alert("Your free demo class has been booked successfully! We will contact you with the class details.");
+        event.target.reset();
+      }
+    </script>    <script src="../animation.js"></script>
+  </body>
+</html>

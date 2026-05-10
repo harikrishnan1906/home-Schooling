@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../assets/logos/homeSchoolingHeadImage.png" />
+    <title>HomeSchooling - India's Learning Network</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #c3aed6, #fbc3bc);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      padding-top: 80px;
+      justify-content: center;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background-color: #fff;
+      box-shadow: rgba(50, 50, 93, 0.08) 0px 4px 16px 0px;
+      padding: 1rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #d100aa; /* magenta from gradient */
+      text-decoration: none;
+      gap: 0.5rem;
+    }
+    .logo img {
+      height: 48px;
+      width: 64px;
+      object-fit: contain;
+    }
+
+    @media only screen and (max-width: 768px) {
+      /* CSS for screens 768px wide or less mobile and tablets */
+
+      .sign-in-btn {
+        font-size: 0.8rem;
+      }
+      .book-demo-btn {
+        font-size: 0.8rem;
+        padding: 9px;
+      }
+
+      .logo {
+        font-size: 1rem;
+      }
+
+      .header-nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    .terms {
+      font-size: 0.8rem;
+      color: #555;
+      margin-top: 10px;
+    }
+    .terms a {
+      color: blue;
+      text-decoration: none;
+    }
+
+    /* Footer section */
+
+    /* ===== Footer Section (from generalSignup.css) ===== */
+    footer {
+      background: #0a0a23;
+      color: #fff;
+      width: 100%;
+      margin-top: 0px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 2.3rem;
+      border-bottom: 1px solid #222;
+      padding: 3rem 3rem 2rem;
+    }
+
+    .footer-logo {
+      color: #d100aa;
+      font-weight: 700;
+      font-size: 1.22rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-brand p {
+      margin: 1rem 0 1.3rem;
+      font-size: 0.97rem;
+      color: #ccc;
+      line-height: 1.5;
+    }
+
+    .footer-brand .social-icons {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: #ccc;
+      font-size: 1.15rem;
+      transition:
+        color 0.23s,
+        background 0.23s;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      color: #fff;
+      background: #d100aa;
+    }
+
+    .footer-links h4,
+    .footer-contact h4 {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links ul li a {
+      color: #ccc;
+      font-size: 0.97rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links ul li a:hover {
+      color: #d100aa;
+    }
+
+    .footer-contact .btn.book {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      color: #fff;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .footer-contact p {
+      font-size: 0.98rem;
+      margin: 0.35rem 0;
+      color: #ccc;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-contact i {
+      margin-right: 0.5rem;
+      color: #d100aa;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 1.5rem 3rem 0.7rem;
+      font-size: 0.91rem;
+      color: #aaa;
+    }
+
+    .footer-bottom .footer-legal a {
+      color: #aaa;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      transition: color 0.19s;
+    }
+
+    .footer-bottom .footer-legal a:hover {
+      color: #d100aa;
+    }
+
+    /* demo class section css goes here */
+
+    /* Profile Section */
+    .profile-section {
+      margin-top: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+
+      background-color: #f4f4f4;
+      padding: 3rem 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-container {
+      background: white;
+      padding: 2rem;
+      max-width: 600px;
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    /* Stepper */
+    .stepper p {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+
+    .steps {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 2rem;
+    }
+
+    .circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid #ccc;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    .circle.complete {
+      background: #d100aa;
+      color: white;
+      border-color: #d100aa;
+    }
+
+    .circle.active {
+      background: #ffa726;
+      color: white;
+      border-color: #ffa726;
+    }
+
+    /* Heading */
+    .profile-container h2 {
+      font-size: 1.3rem;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+
+    /* Textarea */
+    textarea {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      resize: none;
+      outline: none;
+    }
+
+    /* Word count */
+    .word-count {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: #777;
+      text-align: left;
+    }
+
+    /* Continue Button */
+    #continueBtn {
+      margin-top: 1.5rem;
+      padding: 0.9rem 2rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #ccc;
+      color: white;
+      cursor: not-allowed;
+      transition: all 0.3s ease;
+    }
+
+    #continueBtn.enabled {
+      background: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+      cursor: pointer;
+    }
+  </style>
+  <body>
+    <!-- Header section -->
+    <header class="header-top">
+      <a href="../index.html" class="logo">
+        <img
+          src="../assets/logos/homeSchoolingNewLogo1.jpg"
+          alt="HomeSchooling Logo"
+          style="border-radius: 10px"
+        />
+        <span class="logo-name" style="color: #d100aa">homeSchooling</span>
+      </a>
+    </header>
+
+    <!-- Demo class section -->
+
+    <section class="profile-section">
+      <div class="profile-container">
+        <!-- Step Indicator -->
+        <div class="stepper">
+          <p>Continue building your profile</p>
+          <div class="steps">
+            <div class="circle complete">✓</div>
+            <div class="circle active">2</div>
+            <div class="circle">3</div>
+          </div>
+        </div>
+
+        <!-- Heading -->
+        <h2>Share your background & experience with us</h2>
+
+        <form onsubmit="handleTutorExperience(event)">
+          <textarea
+            name="experience"
+            id="experienceInput"
+            rows="6"
+            placeholder="Eg.: I am a teacher/engineer/dancer... I am giving home/online/tutor home tuition since... I am certified in... I have a degree in... My key skills are... My accomplishments..."
+            oninput="updateWordCount()"
+          ></textarea>
+
+          <p class="word-count">
+            <span id="wordCount">0</span> of minimum 25 words
+          </p>
+
+          <button id="continueBtn" disabled type="submit">Continue</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer-section" id="contact">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <a href="#" class="footer-logo">
+            <i class="fas fa-book-open"></i> homeSchooling
+          </a>
+          <p>
+            India’s largest learning network connecting students with qualified
+            tutors. Quality education, personalized learning, proven results.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Popular Categories</h4>
+          <ul>
+            <li><a href="#">Mathematics</a></li>
+            <li><a href="#">Science</a></li>
+            <li><a href="#">Languages</a></li>
+            <li><a href="#">Competitive Exams</a></li>
+            <li><a href="#">CBSE Curriculum</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Get Started</h4>
+          <a href="../demoClass/demoClass.html" class="btn book"
+            >Book Free Demo</a
+          >
+          <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+          <p><i class="fas fa-envelope"></i> support@homeschooling.in</p>
+          <p><i class="fas fa-map-marker-alt"></i> Coimbatore, Tamil Nadu</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          © <span class="display-year"></span> homeSchooling. All rights
+          reserved.
+        </p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="../animation.js"></script>
+  </body>
+  <script>
+    // Handle tutor experience form submission without backend
+    function handleTutorExperience(event) {
+      event.preventDefault();
+
+      const experienceInput = document.getElementById("experienceInput");
+      const experience = experienceInput.value.trim();
+      const wordCount = experience.split(/\s+/).filter(Boolean).length;
+
+      // Validate minimum word count
+      if (wordCount < 25) {
+        showNotification(
+          "Please write at least 25 words about your experience.",
+          "error",
+        );
+        return false;
+      }
+
+      if (experience) {
+        showNotification(
+          "Teaching experience saved successfully! Please add your profile photo.",
+          "success",
+        );
+        // For demo purposes, redirect to next step
+        setTimeout(() => {
+          window.location.href = "tutorPhotoUploadPage.html";
+        }, 2000);
+      } else {
+        showNotification("Please describe your experience.", "error");
+      }
+    }
+
+    // Professional notification system
+    function showNotification(message, type = "info") {
+      // Remove any existing notifications
+      const existingNotification = document.querySelector(".notification");
+      if (existingNotification) {
+        existingNotification.remove();
+      }
+
+      // Create notification element
+      const notification = document.createElement("div");
+      notification.className = `notification notification-${type}`;
+      notification.innerHTML = `
+        <div class="notification-content">
+          <i class="fas ${getNotificationIcon(type)}"></i>
+          <span>${message}</span>
+          <button class="notification-close" onclick="this.parentElement.parentElement.remove()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      `;
+
+      // Add styles
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        max-width: 400px;
+        animation: slideIn 0.3s ease-out;
+        background: ${type === "success" ? "#10b981" : type === "error" ? "#ef4444" : "#3b82f6"};
+        color: white;
+      `;
+
+      // Add to page
+      document.body.appendChild(notification);
+
+      // Auto remove after 5 seconds
+      setTimeout(() => {
+        if (notification.parentElement) {
+          notification.remove();
+        }
+      }, 5000);
+    }
+
+    function getNotificationIcon(type) {
+      switch (type) {
+        case "success":
+          return "fa-check-circle";
+        case "error":
+          return "fa-exclamation-circle";
+        case "warning":
+          return "fa-exclamation-triangle";
+        default:
+          return "fa-info-circle";
+      }
+    }
+
+    // Footer Auto Year
+    const time = new Date();
+    let year = time.getFullYear();
+    document.querySelector(".display-year").textContent = year;
+
+    function updateWordCount() {
+      const input = document.getElementById("experienceInput");
+      const countDisplay = document.getElementById("wordCount");
+      const btn = document.getElementById("continueBtn");
+
+      const wordCount = input.value.trim().split(/\s+/).filter(Boolean).length;
+      countDisplay.textContent = wordCount;
+
+      if (wordCount >= 25) {
+        btn.disabled = false;
+        btn.classList.add("enabled");
+      } else {
+        btn.disabled = true;
+        btn.classList.remove("enabled");
+      }
+    }
+
+    // Add animation styles
+    const style = document.createElement("style");
+    style.textContent = `
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+      
+      .notification-content {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      
+      .notification-close {
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+        padding: 2px;
+        margin-left: auto;
+      }
+      
+      .notification-close:hover {
+        opacity: 0.8;
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</html>

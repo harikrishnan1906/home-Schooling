@@ -1,0 +1,123 @@
+[
+    {
+        "id" : "1",
+        "icon" :"🔣",
+        "badge" : "Popular",
+        "subjectTitle" : "Mathematics",
+        "subjectDescription" : "Algebra, Geometry Trigonometry",
+        "span1" : "Class 6-12",
+        "span2" : "IIT-JEE",
+        "span3" : "Competitive Exams",
+        "info" : "2,500+ Tutors",
+        "rating" : "⭐ 4.8"
+    },
+     {
+        "id" : "2",
+        "icon" :"🧪",
+        "badge" : "Popular",
+        "subjectTitle" : "Science",
+        "subjectDescription" : "Physics, Chemistry, Biology",
+        "span1" : "Class 6-12",
+        "span2" : "CBSE",
+        "span3" : "State Boards",
+        "info" : "1,000+ Tutors",
+        "rating" : "⭐ 4.8"
+    },
+    {
+        "id" : "3",
+        "icon" :"📚",
+        "badge" : "Popular",
+        "subjectTitle" : "English",
+        "subjectDescription" : "Grammar, Literature, Writing",
+        "span1" : "School Level",
+        "span2" : "College Level",
+        "span3" : "Beginners",
+        "info" : "800+ Tutors",
+        "rating" : "⭐ 4.7"
+    },
+    {
+        "id" : "4",
+        "icon" :"🎨",
+        "badge" : "Popular",
+        "subjectTitle" : "Creative Atrs",
+        "subjectDescription" : "Drawing, Painting, Crafts, Design",
+        "span1" : "Digital Art",
+        "span2" : "Traditional Art",
+        "span3" : "Crafts",
+        "info" : "400+ Tutors",
+        "rating" : "⭐ 4.7"
+    },
+    {
+        "id" : "5",
+        "icon" :"📙",
+        "badge" : "Popular",
+        "subjectTitle" : "Acadamic Support",
+        "subjectDescription" : "Homework Help, Exam Prep, Doubt Clearing",
+        "span1" : "All Subjects",
+        "span2" : "Assignment Help",
+        "span3" : "Test Preparation",
+        "info" : "500+ Tutors",
+        "rating" : "⭐ 4.5"
+    },
+    {
+        "id" : "6",
+        "icon" :"🎼",
+        "badge" : "Popular",
+        "subjectTitle" : "Hobbies & Skills",
+        "subjectDescription" : "Music, Dance, Art, Coding",
+        "span1" : "Creative Atrs",
+        "span2" : "Programming",
+        "span3" : "Life Skills",
+        "info" : "600+ Tutors",
+        "rating" : "⭐ 4.6"
+    },
+     {
+        "id" : "7",
+        "icon" :"📸",
+        "badge" : "Popular",
+        "subjectTitle" : "Photography",
+        "subjectDescription" : "Creative Photography, Editing, Techniques",
+        "span1" : "Digital Photography",
+        "span2" : "Photo Editing",
+        "span3" : "Techniques",
+        "info" : "200+ Tutors",
+        "rating" : "⭐ 4.6"
+    },
+     {
+        "id" : "8",
+        "icon" :"👩‍🍳",
+        "badge" : "Popular",
+        "subjectTitle" : "Cooking",
+        "subjectDescription" : "Cooking Basics, Baking, International Cuisine",
+        "span1" : "Culinary Skills",
+        "span2" : "Baking",
+        "span3" : "International Cuisine",
+        "info" : "300+ Tutors",
+        "rating" : "⭐ 4.6"
+    },
+   {
+        "id" : "9",
+        "icon" :"🎥",
+        "badge" : "Popular",
+        "subjectTitle" : "Acting & Drama",
+        "subjectDescription" : "Acting and Drama Techniques, Improvisation, Script Analysis",
+        "span1" : "Theater Arts",
+        "span2" : "Improvisation",
+        "span3" : "Script Analysis",
+        "info" : "150+ Tutors",
+        "rating" : "⭐ 4.2"
+    },
+     {
+        "id" : "10",
+        "icon" :"🈴",
+        "badge" : "Popular",
+        "subjectTitle" : "Languages",
+        "subjectDescription" : "Languges Learning, Translation, Linguistics",
+        "span1" : "French",
+        "span2" : "Spanish",
+        "span3" : "japanese and more",
+        "info" : "150+ Tutors",
+        "rating" : "⭐ 4.2"
+    }
+
+]

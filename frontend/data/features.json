@@ -1,0 +1,58 @@
+[
+    {
+        "id" : "1",
+        "icon" :"fas fa-video",
+        "badge" : "Popular",
+        "featureName" : "24+ Live Sessions/Month",
+        "featureDescription" : "Interactive live classes with experienced tutors"
+    },
+    {
+        "id" : "2",
+        "icon" :"fas fa-users",
+        "badge" : "Quality",
+        "featureName" : "Small Batches (Max 15)",
+        "featureDescription" : "Personalized attention in every session"
+    },
+    {
+        "id" : "3",
+        "icon" :"fas fa-book-open",
+        "badge" : "Certified",
+        "featureName" : "CBSE Curriculum-aligned",
+        "featureDescription" : "Content perfectly matched with your syllabus"
+    },
+    {
+        "id" : "4",
+        "icon" :"fas fa-mobile-alt",
+        "badge" : "Convenient",
+        "featureName" : "App for 24x7 Self-Study",
+        "featureDescription" : "Study anytime with our mobile learning app"
+    },
+      {
+        "id" : "5",
+        "icon" :"fas fa-chart-bar",
+        "badge" : "Results",
+        "featureName" : "Pregress Tests",
+        "featureDescription" : "Weekly, chapter, and term assessments"
+    },
+      {
+        "id" : "6",
+        "icon" :"fas fa-heart",
+        "badge" : "Individual",
+        "featureName" : "Personalized Learning",
+        "featureDescription" : "Customized learning path for each student"
+    },
+     {
+        "id" : "7",
+        "icon" :"fas fa-clock",
+        "badge" : "Flexible",
+        "featureName" : "Flexible Timing",
+        "featureDescription" : "Choose slots that fit your schedule"
+    },
+     {
+        "id" : "8",
+        "icon" :"fas fa-award",
+        "badge" : "Trusted",
+        "featureName" : "Verified Tutors",
+        "featureDescription" : "All tutors are background verified and qualified"
+    }
+]

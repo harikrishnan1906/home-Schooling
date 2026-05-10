@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../assets/logos/homeSchoolingHeadImage.png" />
+     <link rel="icon"  href="../assets/logos/homeSchoolingHeadImage.png">
+    <title>HomeSchooling - India's Learning Network</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #d100aa;
+        --accent: #3f0d68;
+        --bg-gradient: linear-gradient(to right, #c3aed6, #fbc3bc);
+        --btn-gradient: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+        --gray-bg: #f4f4f4;
+        --text-dark: #0a0a23;
+        --text-light: #fff;
+      }
+
+      /* Reset */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      body {
+        background: var(--bg-gradient);
+        color: var(--text-dark);
+      }
+
+      /* Header */
+      .header-top {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: #fff;
+        box-shadow: 0 2px 10px rgba(209, 0, 170, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.7rem 1.5rem;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        font-size: 1.45rem;
+        font-weight: 600;
+        color: var(--primary);
+        gap: 0.7rem;
+      }
+      .logo img {
+        height: 48px;
+        width: 48px;
+        border-radius: 8px;
+        object-fit: contain;
+      }
+
+      /* Hamburger */
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 6px;
+      }
+      .menu-bar {
+        width: 28px;
+        height: 3px;
+        background-color: var(--primary);
+        border-radius: 3px;
+        transition: all 0.3s ease;
+      }
+      .menu-toggle.active .menu-bar:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      .menu-toggle.active .menu-bar:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-toggle.active .menu-bar:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+      }
+
+      /* Layout */
+      .tutor-dashboard {
+        display: grid;
+        grid-template-columns: 240px 1fr 0px;
+        gap: 10px;
+        margin-top: 90px;
+        margin-bottom: 30px;
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        border-radius: 8px;
+        background: #fff;
+        padding: 20px;
+        min-width: 220px;
+        border-right: 1px solid #ddd;
+      }
+      .sidebar .logo {
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+      }
+      .sidebar nav a,
+      .sidebar nav button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        border-radius: 6px;
+        font-weight: 500;
+        margin-bottom: 5px;
+        color: var(--text-dark);
+        transition: background 0.25s, color 0.25s;
+        border: none;
+        background: none;
+        cursor: pointer;
+      }
+      .sidebar nav a.active,
+      .sidebar nav a:hover {
+        background: var(--btn-gradient);
+        color: var(--text-light);
+      }
+      .logout-btn {
+        color: var(--primary);
+        font-weight: 600;
+        width: 100%;
+      }
+      .logout-btn:hover{
+        background: var(--btn-gradient);
+        color: #fff;
+      }
+
+      /* Main Content */
+      .main-content {
+        padding: 20px;
+        overflow-y: auto;
+      }
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        background: var(--btn-gradient);
+        color: var(--text-light);
+        padding: 30px 20px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+      }
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .top-actions i {
+        font-size: 1.1rem;
+        cursor: pointer;
+      }
+      .profile-pic {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+      }
+
+    /* My course Styles */
+    .course{
+        background: #fff;
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+
+      /* Responsive */
+
+      @media (max-width: 720px){
+          .menu-toggle{
+          display: flex;
+        }
+      }
+
+   /* Small laptops (common range) */
+@media (min-width: 769px) and (max-width: 1280px) {
+  .menu-toggle{
+          display: flex;
+        }
+}
+
+
+      @media (max-width: 900px) {
+        .tutor-dashboard {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          order: 1;
+        }
+        .right-sidebar {
+          order: 2;
+          display: block;
+          border-left: none;
+          border-top: 1px solid #ddd;
+          background: var(--gray-bg);
+          padding: 15px;
+        }
+        .sidebar {
+          position: fixed;
+          top: 70px;
+          left: -240px;
+          height: calc(100% - 70px);
+          background: #fff;
+          z-index: 1100;
+          transition: left 0.3s ease;
+        }
+        .sidebar.active {
+          left: 0;
+        }
+
+        
+      }
+
+      /* Footer section styles */
+      .footer-section {
+        background: #0a0a23;
+        color: #fff;
+        width: 100%;
+        font-family: "Poppins", sans-serif;
+      }
+      .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 2.5rem;
+        border-bottom: 1px solid #222;
+        padding: 2.9rem 2.5rem 2rem;
+      }
+      .footer-logo {
+        color: #d100aa;
+        font-weight: 700;
+        font-size: 1.22rem;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .footer-brand p {
+        margin: 1rem 0 1.1rem;
+        font-size: 0.98rem;
+        color: #ccc;
+        line-height: 1.5;
+      }
+      .footer-brand .social-icons {
+        display: flex;
+        gap: 0.8rem;
+        align-items: center;
+        margin-top: 0.5rem;
+      }
+      .social-icons a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        color: #ccc;
+        font-size: 1.07rem;
+        transition: color 0.23s, background 0.21s;
+        text-decoration: none;
+      }
+      .social-icons a:hover {
+        color: #fff;
+        background: #d100aa;
+      }
+
+      .footer-links h4,
+      .footer-contact h4 {
+        font-size: 1.12rem;
+        color: #fff;
+        margin-bottom: 0.65rem;
+      }
+      .footer-links ul,
+      .task-list {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links ul li,
+      .footer-links ul {
+        margin-bottom: 0.55rem;
+      }
+      .footer-links ul li a {
+        color: #ccc;
+        font-size: 0.98rem;
+        text-decoration: none;
+        transition: color 0.14s;
+      }
+      .footer-links ul li a:hover {
+        color: #d100aa;
+      }
+      .footer-contact .btn.book {
+        background: var(--btn-gradient);
+        color: #fff;
+        padding: 0.54rem 1.05rem;
+        border-radius: 6px;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        text-decoration: none;
+        display: inline-block;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      .footer-contact p {
+        font-size: 0.98rem;
+        margin: 0.32rem 0;
+        color: #ccc;
+        display: flex;
+        align-items: center;
+      }
+      .footer-contact i {
+        margin-right: 0.5rem;
+        color: #d100aa;
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding: 1.3rem 2.5rem 0.7rem;
+        font-size: 0.97rem;
+        color: #aaa;
+      }
+      .footer-bottom .footer-legal a {
+        color: #aaa;
+        margin-left: 1.2rem;
+        text-decoration: none;
+        transition: color 0.11s;
+      }
+      .footer-bottom .footer-legal a:hover {
+        color: #d100aa;
+      }
+
+
+      
+/* logout message styles goes here */
+/* ==== Logout Confirmation Modal ==== */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.45);
+  z-index: 2000;
+  display: none;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 10px;
+  max-width: 420px;
+  width: 90%;
+  padding: 0;
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  opacity: 0;
+  z-index: 2001;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  transition: all 0.2s ease;
+  display: none;
+}
+
+.modal.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.modal-header {
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.modal-header h2 {
+  font-size: 1.15rem;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  margin: 0;
+}
+
+.modal-body {
+  padding: 1.2rem 1.25rem;
+  color: #444;
+  font-size: 0.97rem;
+}
+
+.modal-actions {
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  border-top: 1px solid #eee;
+}
+
+.modal-actions .btn {
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.modal-actions .btn.confirm {
+  background: var(--btn-gradient);
+  color: #fff;
+}
+
+.modal-actions .btn.cancel {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.modal-actions .btn.confirm:hover {
+  background: #d100aa;
+}
+
+.modal-actions .btn.cancel:hover {
+  background: #d5d5d5;
+}
+
+/* === Courses Section === */
+.tutor-courses {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.courses-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.courses-header h2 {
+  color: #d100aa
+}
+
+.btn-add-course {
+  background: var(--btn-gradient);
+  color: var(--text-light);
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-add-course:hover {
+  opacity: 0.9;
+}
+
+/* Course List Layout */
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(260px,1fr));
+  gap: 16px;
+}
+
+/* Tutor Course Card (different from student cards) */
+.tutor-course-card {
+  background: var(--gray-bg);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(209,0,170,0.08);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.tutor-course-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(209,0,170,0.15);
+}
+
+.course-thumb {
+  width: 100%;
+  height: 140px;
+  border-radius: 8px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.course-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 5px;
+  color: var(--text-dark);
+}
+
+.course-meta {
+  font-size: 0.88rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.course-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+  color: #444;
+}
+
+.course-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+.course-actions button {
+  flex: 1;
+  border: none;
+  padding: 6px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-edit {
+  background: var(--btn-gradient);
+  color: var(--text-light);
+}
+.btn-delete {
+  background: #ff4d4d;
+  color: #fff;
+}
+.btn-edit:hover, .btn-delete:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+  .course-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Add Course Modal Style */
+.course-modal {
+  display: none;
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 430px;
+  width: 90vw;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 32px rgba(209,0,170,0.20);
+  padding: 22px 18px 16px;
+  z-index: 3002;
+}
+.course-modal h4 {
+  color: var(--primary);
+  margin-bottom: 13px;
+  font-size: 1.23rem;
+}
+.course-modal-close {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  background: none;
+  border: none;
+  font-size: 1.7rem;
+  color: var(--primary);
+  cursor: pointer;
+}
+.course-search {
+  padding: 7px 11px;
+  border-radius: 7px;
+  border: 1.3px solid #ccc;
+  margin-bottom: 18px;
+  width: 100%;
+}
+.modal-course-list {
+  max-height: 60vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.modal-course-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--gray-bg);
+  border-radius: 9px;
+  padding: 9px 12px;
+  box-shadow: 0 2px 8px rgba(209,0,170,0.07);
+}
+.modal-course-thumb {
+  width: 68px;
+  height: 55px;
+  border-radius: 7px;
+  object-fit: cover;
+  border: 2px solid #d100aa;
+  background: #fff;
+}
+.modal-course-details {
+  flex: 1;
+}
+.modal-course-title {
+  font-weight: 700;
+  margin-bottom: 2px;
+  color: var(--primary);
+}
+.modal-course-meta {
+  font-size: .89rem;
+  color: #444;
+}
+@media (max-width: 600px) {
+  .course-modal { top: 38px; max-width: 98vw; padding: 12px 6px; }
+}
+
+
+
+.course-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.35);
+  z-index: 3001; /* just below .course-modal (which should be z-index: 3002) */
+  display: none;
+}
+.course-modal {
+  z-index: 3002; /* Ensure it's above the overlay */
+}
+
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header-top">
+      <a href="#" class="logo">
+        <img
+          src="../assets/logos/homeSchoolingNewLogo1.jpg"
+          alt="HomeSchooling Logo"
+        />
+        <span>homeSchooling</span>
+      </a>
+      <button
+        class="menu-toggle"
+        aria-label="Toggle sidebar"
+        aria-expanded="false"
+      >
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </header>
+
+    <div class="tutor-dashboard">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <h2 class="logo">
+          <i class="fas fa-chalkboard-teacher"></i> Tutor Panel
+        </h2>
+        <nav>
+          <a href="tutorCourse.html" 
+            ><i class="fa-solid fa-house"></i> Dashboard</a
+          >
+          <a href="tutorSchedule.html" ><i class="fa-solid fa-calendar-days"></i> My Schedule</a>
+          <a href="tutorCourse.html" class="active" ><i class="fa-solid fa-book"></i> My Courses</a>
+          <a href="tutorMessage.html"><i class="fa-solid fa-message"></i> Messages</a>
+          <a href="tutorStudents.html"><i class="fa-solid fa-users"></i> Students</a>
+          <a href="tutorReview.html"><i class="fa-solid fa-star"></i> Reviews</a>
+          <a href="tutorSettings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+          <button class="logout-btn" id="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </button>
+        </nav>
+      </aside>
+
+     
+
+        <!-- Courses Section -->  
+<section class="tutor-courses">
+  <div class="courses-header">
+    <h2><i class="fa-solid fa-circle-arrow-left"></i> My Courses</h2>
+    <button id="add-course-btn" class="btn-add-course">
+      <i class="fa-solid fa-plus"></i> Add New Course
+    </button>
+  </div>
+
+  <!-- Collapsible/Add Modal (hidden by default) -->
+  <div class="course-modal" id="course-modal">
+    <button class="course-modal-close" aria-label="Close course list">&times;</button>
+    <h4>Select a Course</h4>
+    <input
+      type="search"
+      id="course-search"
+      class="course-search"
+      placeholder="Search courses..."
+      autocomplete="off"
+    />
+    <div class="modal-course-list" id="modal-course-list">
+      <!-- Dynamic course cards here -->
+    </div>
+  </div>
+
+  <!-- Existing course list rendered on dashboard -->
+  <div class="course-list" id="course-list">
+    <!-- Course cards rendered here -->
+  </div>
+</section>
+<div class="course-overlay" id="course-overlay"></div>
+
+
+
+      
+
+      </main>
+
+     
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-section" id="contact" role="contentinfo">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <a href="#" class="footer-logo">
+            <i class="fas fa-book-open"></i> homeSchooling
+          </a>
+          <p>
+            India’s largest learning network connecting students with qualified
+            tutors. Quality education, personalized learning, proven results.
+          </p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Popular Categories</h4>
+          <ul>
+            <li><a href="#">Mathematics</a></li>
+            <li><a href="#">Science</a></li>
+            <li><a href="#">Languages</a></li>
+            <li><a href="#">Competitive Exams</a></li>
+            <li><a href="#">CBSE Curriculum</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>For any Help</h4>
+          <a href="../Report/raiseArequest.html" class="btn book">Raise a Request</a>
+          <p>
+            <i class="fas fa-phone"></i>
+            <a
+              href="tel:+919876543210"
+              style="color: inherit; text-decoration: none"
+              >+91 98765 43210</a
+            >
+          </p>
+          <p>
+            <i class="fas fa-envelope"></i>
+            <a
+              href="mailto:support@homeschooling.in"
+              style="color: inherit; text-decoration: none"
+              >support@homeschooling.in</a
+            >
+          </p>
+          <p><i class="fas fa-map-marker-alt"></i> Coimbatore, Tamil Nadu</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          © <span id="display-year"></span> homeSchooling. All rights reserved.
+        </p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </footer>
+
+
+
+
+    
+   <!-- Logout Confirmation Modal -->
+<div class="modal-overlay" id="logout-overlay"></div>
+<div class="modal" id="logout-modal" role="dialog" aria-labelledby="logout-modal-title" aria-modal="true">
+  <div class="modal-header">
+    <h2 id="logout-modal-title">Confirm Logout</h2>
+    <button class="modal-close" aria-label="Close dialog">&times;</button>
+  </div>
+  <div class="modal-body">
+    <p>Are you sure you want to log out? You’ll need to sign in again to access your dashboard.</p>
+  </div>
+  <div class="modal-actions">
+    <button id="confirm-logout" class="btn confirm"> <a href="../index.html">Yes, Logout</a> </button>
+    <button id="cancel-logout" class="btn cancel">Cancel</button>
+  </div>
+</div>
+
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="../animation.js"></script>
+
+  </body>
+  <script>
+      // Set current year dynamically
+      const time = new Date();
+      let year = time.getFullYear();
+      document.getElementById("display-year").textContent = year;
+
+   
+
+    // Sample Course Data
+const tutorCourses1 = [
+  {
+    id: 1,
+    title: "UI/UX Design Masterclass",
+    thumbnail: "https://via.placeholder.com/80x55/ffffff/d100aa?text=UI/UX",
+    category: "Design",
+    students: 120,
+    lessons: 25,
+    rating: 4.8
+  },
+  {
+    id: 2,
+    title: "Advanced JavaScript",
+    thumbnail: "https://via.placeholder.com/80x55/ffffff/3f0d68?text=JS+Adv",
+    category: "Web Development",
+    students: 98,
+    lessons: 18,
+    rating: 4.7
+  },
+  {
+    id: 3,
+    title: "React for Beginners",
+    thumbnail: "https://via.placeholder.com/80x55/ffffff/f78da7?text=React",
+    category: "Web Development",
+    students: 150,
+    lessons: 30,
+    rating: 4.9
+  }
+];
+
+// Show the modal/add course panel
+document.getElementById("add-course-btn").addEventListener("click", () => {
+  document.getElementById("course-modal").style.display = "block";
+  renderModalCourses(""); // Show all courses on open
+});
+
+// Close modal
+document.querySelector(".course-modal-close").addEventListener("click", () => {
+  document.getElementById("course-modal").style.display = "none";
+});
+
+// Render courses in modal with search
+function renderModalCourses(filter = "") {
+  const modalList = document.getElementById("modal-course-list");
+  const filtered = tutorCourses.filter(course =>
+    course.title.toLowerCase().includes(filter.toLowerCase()) ||
+    course.category.toLowerCase().includes(filter.toLowerCase())
+  );
+  if (!filtered.length) {
+    modalList.innerHTML = "<div>No courses found.</div>";
+    return;
+  }
+  modalList.innerHTML = filtered.map(course => `
+    <div class="modal-course-card">
+      <img src="${course.thumbnail}" alt="${course.title}" class="modal-course-thumb"/>
+      <div class="modal-course-details">
+        <div class="modal-course-title">${course.title}</div>
+        <div class="modal-course-meta">${course.category} · ${course.lessons} lessons · ⭐${course.rating} · ${course.students} students</div>
+      </div>
+    </div>
+  `).join("");
+}
+// Live search
+document.getElementById("course-search").addEventListener("input", (e) => {
+  renderModalCourses(e.target.value);
+});
+
+// Optionally, render main dashboard cards
+function renderMainCourses() {
+  const container = document.getElementById("course-list");
+  container.innerHTML = tutorCourses.map(course => `
+    <div class="tutor-course-card">
+      <img src="${course.thumbnail}" alt="${course.title}" class="course-thumb"/>
+      <div class="course-title">${course.title}</div>
+      <div class="course-meta">${course.category}</div>
+      <div class="course-stats">
+        <span><i class="fa-solid fa-user"></i> ${course.students} students</span>
+        <span><i class="fa-solid fa-book"></i> ${course.lessons} lessons</span>
+        <span>⭐ ${course.rating}</span>
+      </div>
+      <div class="course-actions">
+        <button class="btn-edit" onclick="alert('Edit ${course.title}')">Edit</button>
+        <button class="btn-delete" onclick="alert('Delete ${course.title}')">Delete</button>
+      </div>
+    </div>
+  `).join("");
+}
+document.addEventListener("DOMContentLoaded", () => {
+  renderMainCourses();
+  renderModalCourses("");
+});
+
+
+
+
+
+    // Example: Tutor's Courses Data
+const tutorCourses = [
+  {
+    id: 1,
+    title: "UI/UX Design Masterclass",
+    thumbnail: "../assets/images/uiAndux.jpeg",
+    category: "Design",
+    students: 120,
+    lessons: 25,
+    rating: 4.8
+  },
+  {
+    id: 2,
+    title: "Advanced JavaScript",
+    thumbnail: "../assets/images/advancedJava.jpeg",
+    category: "Web Development",
+    students: 98,
+    lessons: 18,
+    rating: 4.7
+  },
+  {
+    id: 3,
+    title: "React for Beginners",
+    thumbnail: "../assets/images/react.png",
+    category: "Web Development",
+    students: 150,
+    lessons: 30,
+    rating: 4.9
+  }
+];
+
+// Render function for courses
+function renderTutorCourses() {
+  const container = document.getElementById("course-list");
+  if (!tutorCourses.length) {
+    container.innerHTML = "<p>No courses found.</p>";
+    return;
+  }
+  container.innerHTML = tutorCourses.map(course => `
+    <div class="tutor-course-card">
+      <img src="${course.thumbnail}" alt="${course.title} Thumbnail" class="course-thumb"/>
+      <div class="course-title">${course.title}</div>
+      <div class="course-meta">${course.category}</div>
+      <div class="course-stats">
+        <span><i class="fa-solid fa-user"></i> ${course.students} students</span>
+        <span><i class="fa-solid fa-book"></i> ${course.lessons} lessons</span>
+        <span>⭐ ${course.rating}</span>
+      </div>
+      <div class="course-actions">
+        <button class="btn-edit" onclick="editCourse(${course.id})">Edit</button>
+        <button class="btn-delete" onclick="deleteCourse(${course.id})">Delete</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+// Action button handlers (dummy for now)
+function editCourse(id) {
+  alert(`Edit course with ID: ${id}`);
+}
+function deleteCourse(id) {
+  if (confirm("Are you sure you want to delete this course?")) {
+    alert(`Course with ID: ${id} deleted`);
+    // TODO: remove from array & re-render in real backend
+  }
+}
+
+// Initialize on load
+document.addEventListener("DOMContentLoaded", renderTutorCourses);
+
+
+
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const sidebar = document.getElementById("sidebar");
+
+    menuToggle.addEventListener("click", () => {
+      sidebar.classList.toggle("active");
+      menuToggle.classList.toggle("active"); // animate bars
+      const expanded = menuToggle.classList.contains("active");
+      menuToggle.setAttribute("aria-expanded", expanded);
+    });
+
+
+    // Sample schedule data
+const schedules = {
+  day: {
+    '2025-08-07': [
+      {
+        type: 'webinar',
+        title: 'UI/UX Design Masterclass',
+        date: 'Thu, 07 Aug',
+        time: '09:00 AM - 10:00 AM',
+        students: 120
+      },
+      {
+        type: 'workshop',
+        title: 'Advanced JavaScript',
+        date: 'Thu, 07 Aug',
+        time: '11:15 AM - 12:30 PM',
+        students: 98
+      }
+    ],
+    '2025-08-08': [
+      {
+        type: 'workshop',
+        title: 'React Hooks Deep Dive',
+        date: 'Fri, 08 Aug',
+        time: '10:00 AM - 11:30 AM',
+        students: 85
+      }
+    ]
+  },
+  week: {
+    '2025-W32': [
+      {
+        type: 'webinar',
+        title: 'UI/UX Design Masterclass',
+        date: 'Thu, 07 Aug',
+        time: '09:00 AM - 10:00 AM',
+        students: 120
+      },
+      {
+        type: 'workshop',
+        title: 'Advanced JavaScript',
+        date: 'Thu, 07 Aug',
+        time: '11:15 AM - 12:30 PM',
+        students: 98
+      },
+      {
+        type: 'seminar',
+        title: 'CSS Grid and Flexbox',
+        date: 'Mon, 04 Aug',
+        time: '02:00 PM - 03:00 PM',
+        students: 60
+      },
+      {
+        type: 'webinar',
+        title: 'Node.js Crash Course',
+        date: 'Wed, 06 Aug',
+        time: '01:00 PM - 02:00 PM',
+        students: 75
+      }
+    ]
+  }
+};
+
+let currentMode = 'day'; // 'day' or 'week'
+let currentDate = '2025-08-07'; // ISO Y-M-D format
+let currentWeek = '2025-W32';
+
+function formatDateText(dateStr) {
+  const dateObj = new Date(dateStr);
+  const options = { day: '2-digit', month: 'long', year: 'numeric' };
+  return dateObj.toLocaleDateString(undefined, options);
+}
+function formatWeekText(weekStr) {
+  // e.g., '2025-W32' -> 'Week 32, August 2025'
+  const parts = weekStr.split('-W');
+  return `Week ${parts[1]}, August ${parts[0]}`;
+}
+
+
+// JS for logout message
+
+// ===== Logout Modal Elements =====
+const logoutBtn = document.getElementById("logout-btn");
+const logoutModal = document.getElementById("logout-modal");
+const logoutOverlay = document.getElementById("logout-overlay");
+const closeLogoutBtn = document.querySelector(".modal-close");
+const cancelLogoutBtn = document.getElementById("cancel-logout");
+const confirmLogoutBtn = document.getElementById("confirm-logout");
+
+// Function to show modal
+function showLogoutModal() {
+  logoutOverlay.style.display = "block";
+  logoutModal.style.display = "block";
+  setTimeout(() => logoutModal.classList.add("show"), 10); // Smooth show
+}
+
+// Function to hide modal
+function hideLogoutModal() {
+  logoutOverlay.style.display = "none";
+  logoutModal.classList.remove("show");
+  setTimeout(() => logoutModal.style.display = "none", 200);
+}
+
+// Open modal when logout clicked
+logoutBtn.addEventListener("click", () => {
+  // Close sidebar if open
+ 
+  showLogoutModal();
+});
+
+// Close modal on "X" click
+closeLogoutBtn.addEventListener("click", hideLogoutModal);
+
+// Cancel button closes modal
+cancelLogoutBtn.addEventListener("click", hideLogoutModal);
+
+// Overlay click closes modal
+logoutOverlay.addEventListener("click", hideLogoutModal);
+
+
+document.getElementById("add-course-btn").addEventListener("click", () => {
+  document.getElementById("course-modal").style.display = "block";
+  document.getElementById("course-overlay").style.display = "block";
+  renderModalCourses("");
+});
+
+document.querySelector(".course-modal-close").addEventListener("click", () => {
+  document.getElementById("course-modal").style.display = "none";
+  document.getElementById("course-overlay").style.display = "none";
+});
+
+// Optional: clicking the overlay itself closes the modal
+document.getElementById("course-overlay").addEventListener("click", () => {
+  document.getElementById("course-modal").style.display = "none";
+  document.getElementById("course-overlay").style.display = "none";
+});
+
+
+  </script>
+</html>

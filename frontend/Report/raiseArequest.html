@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../assets/logos/homeSchoolingHeadImage.png" />
+    <link rel="icon" href="../assets/logos/homeSchoolingHeadImage.png" />
+    <title>HomeSchooling - India's Learning Network</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #d100aa;
+        --accent: #3f0d68;
+        --bg-gradient: linear-gradient(to right, #c3aed6, #fbc3bc);
+        --btn-gradient: linear-gradient(135deg, #3f0d68, #d100aa, #f78da7);
+        --gray-bg: #f4f4f4;
+        --text-dark: #0a0a23;
+        --text-light: #fff;
+      }
+
+      /* Reset */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      body {
+        background: var(--bg-gradient);
+        color: var(--text-dark);
+      }
+
+      /* Header */
+      .header-top {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: #fff;
+        box-shadow: 0 2px 10px rgba(209, 0, 170, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.7rem 1.5rem;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        font-size: 1.45rem;
+        font-weight: 600;
+        color: var(--primary);
+        gap: 0.7rem;
+      }
+      .logo img {
+        height: 48px;
+        width: 48px;
+        border-radius: 8px;
+        object-fit: contain;
+      }
+
+      /* Footer section styles */
+      .footer-section {
+        background: #0a0a23;
+        color: #fff;
+        width: 100%;
+        font-family: "Poppins", sans-serif;
+      }
+      .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 2.5rem;
+        border-bottom: 1px solid #222;
+        padding: 2.9rem 2.5rem 2rem;
+      }
+      .footer-logo {
+        color: #d100aa;
+        font-weight: 700;
+        font-size: 1.22rem;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .footer-brand p {
+        margin: 1rem 0 1.1rem;
+        font-size: 0.98rem;
+        color: #ccc;
+        line-height: 1.5;
+      }
+      .footer-brand .social-icons {
+        display: flex;
+        gap: 0.8rem;
+        align-items: center;
+        margin-top: 0.5rem;
+      }
+      .social-icons a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        color: #ccc;
+        font-size: 1.07rem;
+        transition:
+          color 0.23s,
+          background 0.21s;
+        text-decoration: none;
+      }
+      .social-icons a:hover {
+        color: #fff;
+        background: #d100aa;
+      }
+
+      .footer-links h4,
+      .footer-contact h4 {
+        font-size: 1.12rem;
+        color: #fff;
+        margin-bottom: 0.65rem;
+      }
+      .footer-links ul,
+      .task-list {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links ul li,
+      .footer-links ul {
+        margin-bottom: 0.55rem;
+      }
+      .footer-links ul li a {
+        color: #ccc;
+        font-size: 0.98rem;
+        text-decoration: none;
+        transition: color 0.14s;
+      }
+      .footer-links ul li a:hover {
+        color: #d100aa;
+      }
+      .footer-contact .btn.book {
+        background: var(--btn-gradient);
+        color: #fff;
+        padding: 0.54rem 1.05rem;
+        border-radius: 6px;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        text-decoration: none;
+        display: inline-block;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      .footer-contact p {
+        font-size: 0.98rem;
+        margin: 0.32rem 0;
+        color: #ccc;
+        display: flex;
+        align-items: center;
+      }
+      .footer-contact i {
+        margin-right: 0.5rem;
+        color: #d100aa;
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding: 1.3rem 2.5rem 0.7rem;
+        font-size: 0.97rem;
+        color: #aaa;
+      }
+      .footer-bottom .footer-legal a {
+        color: #aaa;
+        margin-left: 1.2rem;
+        text-decoration: none;
+        transition: color 0.11s;
+      }
+      .footer-bottom .footer-legal a:hover {
+        color: #d100aa;
+      }
+
+      /* Report Form Styles */
+      .report-form {
+        margin: 100px 30px 20px;
+        background: var(--gray-bg);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(209, 0, 170, 0.12);
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .report-form h4 {
+        margin-bottom: 20px;
+        color: var(--primary);
+        font-size: 1.3rem;
+        text-align: center;
+      }
+
+      .report-form label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: var(--text-dark);
+        font-size: 0.95rem;
+      }
+
+      .report-form input,
+      .report-form textarea,
+      .report-form select {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: 1.5px solid #ccc;
+        font-family: inherit;
+        font-size: 0.95rem;
+        transition:
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+        background: #fff;
+      }
+
+      .report-form input:focus,
+      .report-form textarea:focus,
+      .report-form select:focus {
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 0 6px rgba(209, 0, 170, 0.2);
+      }
+
+      .report-form textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+
+      .btn-submit-report {
+        background: var(--btn-gradient);
+        color: #fff;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        font-size: 1rem;
+        transition:
+          transform 0.2s ease,
+          opacity 0.2s ease;
+      }
+
+      .btn-submit-report:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+      }
+
+      /* Mobile adjustments */
+      @media (max-width: 600px) {
+        .report-form {
+          padding: 20px;
+          margin: 80px 15px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header-top">
+      <a href="../index.html" class="logo">
+        <img
+          src="../assets/logos/homeSchoolingNewLogo1.jpg"
+          alt="HomeSchooling Logo"
+          style="border-radius: 10px"
+        />
+        <span class="logo-name" style="color: #d100aa">homeSchooling</span>
+      </a>
+    </header>
+
+    <!-- General Report Section -->
+    <!-- General Report Section -->
+    <section class="general-report">
+      <!-- Report Submission Form -->
+      <!-- Report Submission Form -->
+      <div class="report-form">
+        <h4>Submit your Report</h4>
+        <form id="reportForm" onsubmit="handleReportSubmission(event)">
+          <label for="reportName">Full Name</label>
+          <input
+            type="text"
+            id="reportName"
+            name="reportName"
+            placeholder="Enter your name"
+            required
+          />
+
+          <label for="reportEmail">Email</label>
+          <input
+            type="email"
+            id="reportEmail"
+            name="reportEmail"
+            placeholder="Enter your email"
+            required
+          />
+
+          <label for="reportType">Report Type</label>
+          <select id="reportType" name="reportType" required>
+            <option value="">Select Type</option>
+            <option value="technical">Technical Issue</option>
+            <option value="billing">Billing Issue</option>
+            <option value="general">General Query</option>
+            <option value="complaint">Complaint</option>
+          </select>
+
+          <label for="reportMessage">Message</label>
+          <textarea
+            id="reportMessage"
+            name="reportMessage"
+            rows="5"
+            placeholder="Describe your issue in detail..."
+            required
+          ></textarea>
+
+          <button type="submit" class="btn-submit-report">Submit Report</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section" id="contact">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <a href="#" class="footer-logo">
+            <i class="fas fa-book-open"></i> homeSchooling
+          </a>
+          <p>
+            India's largest learning network connecting students with qualified
+            tutors. Quality education, personalized learning, proven results.
+          </p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Popular Categories</h4>
+          <ul>
+            <li><a href="#">Mathematics</a></li>
+            <li><a href="#">Science</a></li>
+            <li><a href="#">Languages</a></li>
+            <li><a href="#">Competitive Exams</a></li>
+            <li><a href="#">CBSE Curriculum</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>For any Help</h4>
+          <a href="#" class="btn book">Raise a Request</a>
+          <p>
+            <i class="fas fa-phone"></i>
+            <a
+              href="tel:+919876543210"
+              style="color: inherit; text-decoration: none"
+              >+91 98765 43210</a
+            >
+          </p>
+          <p>
+            <i class="fas fa-envelope"></i>
+            <a
+              href="mailto:support@homeschooling.in"
+              style="color: inherit; text-decoration: none"
+              >support@homeschooling.in</a
+            >
+          </p>
+          <p><i class="fas fa-map-marker-alt"></i> Coimbatore, Tamil Nadu</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; <span class="display-year"></span> homeSchooling. All rights
+          reserved.
+        </p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>      // Handle request submission form without backend
+      function handleReportSubmission(event) {
+        event.preventDefault();
+        const reportName = document.getElementById("reportName").value.trim();
+        const reportEmail = document.getElementById("reportEmail").value.trim();
+        const reportType = document.getElementById("reportType").value;
+        const reportMessage = document.getElementById("reportMessage").value.trim();
+
+        if (reportName && reportEmail && reportType && reportMessage) {
+          alert("Your request has been submitted successfully! Our support team will contact you soon.");
+          document.getElementById("reportForm").reset();
+        } else {
+          alert("Please fill in all required fields.");
+        }
+      }
+      // Footer Auto Year
+      const time = new Date();
+      let year = time.getFullYear();
+      document.querySelector(".display-year").textContent = year;
+    </script>
+  </body>
+</html>
